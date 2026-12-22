@@ -40,8 +40,8 @@ app:
 # 详细时间线图请查看 config/timeline.yaml
 # ===============================================================
 schedule:
-  enabled: false                        # 是否启用调度系统（true=启用, false=关闭，默认关闭）
-  preset: "morning_evening"             # 预设模板名称（见上方说明）
+  enabled: true                        # 是否启用调度系统（true=启用, false=关闭，默认关闭）
+  preset: "office_hours"             # 预设模板名称（见上方说明）
 
 
 # ===============================================================
@@ -62,16 +62,10 @@ schedule:
 #     只要 api_url 不是你自己部署的实例，都推荐配置 expected_domain
 # ===============================================================
 platforms:
-  enabled: true                         # 是否启用热榜平台抓取（true=启用, false=关闭）
+  enabled: false                         # 是否启用热榜平台抓取（true=启用, false=关闭）
   api_url: ""                            # 热榜数据 API 地址（留空使用默认地址）
                                         # 如果你自行部署了 newsnow，填入你的地址，如: https://your-domain.com/api/s
   sources:
-    - id: "toutiao"
-      name: "今日头条"
-      expected_domain: "toutiao.com"
-    - id: "baidu"
-      name: "百度热搜"
-      expected_domain: "baidu.com"
     - id: "wallstreetcn-hot"
       name: "华尔街见闻"
       expected_domain: "wallstreetcn.com"
@@ -90,9 +84,6 @@ platforms:
     - id: "tieba"
       name: "贴吧"
       expected_domain: "baidu.com"
-    - id: "weibo"
-      name: "微博"
-      expected_domain: "weibo.com"
     - id: "douyin"
       name: "抖音"
       expected_domain: "douyin.com"
@@ -126,20 +117,277 @@ rss:
   # - 不配置：使用全局 freshness_filter.max_age_days（默认 3 天）
   # - 正整数：覆盖全局设置，只推送此天数内的文章
   # - 0：禁用此频道的新鲜度过滤，推送所有文章
-  feeds:
-    - id: "hacker-news"
-      name: "Hacker News"
-      url: "https://hnrss.org/frontpage"
+  # ============================================================
+# 领域地图：工业制造 / 电力电子（你的垂直锚点）
+# ============================================================
 
-    - id: "ruanyifeng"
-      name: "阮一峰的网络日志"
-      url: "http://www.ruanyifeng.com/blog/atom.xml"
-      enabled: false                  # 禁用
-      # max_age_days: 3               # 示例：推送 3 天内的文章（更新较慢的博客）
-     
-    - id: "yahoo-finance"
-      name: "雅虎财经"
-      url: "https://finance.yahoo.com/news/rssindex"
+feeds:
+    # ---------- 工业制造 / 电力电子 ----------
+    - id: "all-about-circuits"
+      name: "All About Circuits"
+      url: "https://www.allaboutcircuits.com/rss/"
+      # 英文电源、模拟、行业动态，有官方源
+
+    - id: "edn"
+      name: "EDN"
+      url: "https://www.edn.com/feed/"
+      # 电子设计工程实践，官方 RSS
+
+    - id: "ee-times"
+      name: "EE Times"
+      url: "https://www.eetimes.com/feed/"
+      # 半导体、电子工程行业新闻，官方源
+
+    - id: "eetimes-automotive"
+      name: "EE Times Automotive Designline"
+      url: "https://www.eetimes.com/designline/automotive-designline/feed/"
+      # 汽车电子细分线
+
+    - id: "ti-e2e"
+      name: "TI E2E 论坛（需按子论坛订阅）"
+      url: "https://e2e.ti.com/"
+      # 器件选型实际问答；RSS 需进入具体子论坛，在右侧 Options 中获取
+      enabled: false
+      # 官方说明：没有统一 RSS 列表，每个子论坛单独启用[reference:4]
+
+    - id: "power-integrations"
+      name: "Power Integrations Blog"
+      url: "https://www.powerint.cn/blog"
+      # 氮化镓、电源拓扑、白皮书；官方博客未见稳定 RSS，建议用 RSSHub 或网页监控
+      enabled: false
+
+    - id: "vicor-powerblog"
+      name: "Vicor PowerBlog"
+      url: "https://powerblog.vicorpower.com/"
+      # 48V、DC-DC、供电架构；RSS 不明确，走 RSSHub 兜底
+      enabled: false
+
+    - id: "infineon-community"
+      name: "Infineon Developer Community Blog"
+      url: "https://community.infineon.com/"
+      # 功率器件、传感器、应用笔记；社区博客，建议 RSSHub
+      enabled: false
+
+    - id: "dianyuan"
+      name: "电源网（RSSHub）"
+      url: "https://rsshub.app/dianyuan/latest"
+      # 中文电源工程实践；RSSHub 有社区路由，可用
+      enabled: false
+      # 如路由失效，可换用 21ic / 电子发烧友的 RSSHub 路由
+
+
+# ============================================================
+# 领域地图：AI / 大模型（决策系统、微调、对齐）
+# ============================================================
+
+    # ---------- AI / LLM ----------
+    - id: "lilian-weng"
+      name: "Lilian Weng (Lil'Log)"
+      url: "https://lilianweng.github.io/index.xml"
+      # LLM 原理最清楚的费曼式长文，低频高质
+
+    - id: "the-gradient"
+      name: "The Gradient"
+      url: "https://thegradient.pub/rss/"
+      # AI 研究 digest，非标题党
+
+    - id: "huggingface-blog"
+      name: "Hugging Face Blog"
+      url: "https://huggingface.co/blog/feed.xml"
+      # 模型机制、开源生态、工具链，官方源
+
+    - id: "arxiv-cs-cl"
+      name: "arXiv cs.CL"
+      url: "https://rss.arxiv.org/rss/cs.CL"
+      # LLM / NLP 论文，官方按类别订阅
+
+    - id: "arxiv-cs-lg"
+      name: "arXiv cs.LG"
+      url: "https://rss.arxiv.org/rss/cs.LG"
+      # 机器学习一般论文，可与 cs.CL 并行订[reference:9]
+
+    - id: "interconnects"
+      name: "Interconnects (Nathan Lambert)"
+      url: "https://www.interconnects.ai/feed"
+      # 开放模型、前沿实验室机制分析，Substack 源[reference:10]
+
+    - id: "lesswrong"
+      name: "LessWrong"
+      url: "https://www.lesswrong.com/feed.xml"
+      # 对齐、理性主义、规划系统讨论主产地
+
+    - id: "astral-codex-ten"
+      name: "Astral Codex Ten"
+      url: "https://www.astralcodexten.com/feed"
+      # Scott Alexander，长文机制分析 + 共同体讨论
+
+
+# ============================================================
+# 领域地图：哲学 / 当代哲学 / 思想长文
+# ============================================================
+
+    # ---------- 哲学 / 当代哲学 ----------
+    - id: "daily-nous"
+      name: "Daily Nous"
+      url: "https://dailynous.com/feed/"
+      # 当代分析哲学界动态、教职、讣告，哲学职业必订
+
+    - id: "aeon"
+      name: "Aeon"
+      url: "https://aeon.co/feed.rss"
+      # 哲学、心理学、科学长文，质量筛选过
+
+    - id: "psyche"
+      name: "Psyche"
+      url: "https://psyche.co/feed.atom"
+      # Aeon 旗下，心理、哲学、如何生活
+
+    - id: "aeon-essays"
+      name: "Aeon Essays"
+      url: "https://aeon.co/essays/feed.rss"
+      # 只订 Essay 频道，过滤掉视频/音频
+
+
+# ============================================================
+# 领域地图：原理 / 机制 / 费曼式长文
+# ============================================================
+
+    # ---------- 原理 / 机制 ----------
+    - id: "wait-but-why"
+      name: "Wait But Why"
+      url: "https://waitbutwhy.com/feed"
+      # “从基本机制讲透”的范本，更新极慢但值得
+
+    - id: "paul-graham"
+      name: "Paul Graham Essays"
+      url: "https://rsshub.app/paulgraham/articles"
+      # 技术、创业、思考方式；官方 RSS 较旧，RSSHub 更稳
+
+    - id: "3blue1brown"
+      name: "3Blue1Brown (YouTube)"
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw"
+      # 数学/物理可视化，机制解释范本；YouTube 原生 RSS
+
+    - id: "veritasium"
+      name: "Veritasium (YouTube)"
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA"
+      # 科学机制与实验，YouTube 原生 RSS
+
+
+# ============================================================
+# 领域地图：组织 / 经济 / 商业机制
+# ============================================================
+
+    # ---------- 组织 / 经济 ----------
+    - id: "stratechery"
+      name: "Stratechery (Ben Thompson)"
+      url: "https://stratechery.com/feed/"
+      # 科技商业战略，机制分析；RSS 只给摘要，全文需 Passport[reference:21]
+
+    - id: "benedict-evans"
+      name: "Benedict Evans"
+      url: "https://www.ben-evans.com/benedictevans?format=RSS"
+      # 技术、媒体、宏观结构，低频高密
+
+    - id: "the-diff"
+      name: "The Diff (Byrne Hobart)"
+      url: "https://www.thediff.co/archive/rss/"
+      # 金融、科技、公司战略的结构性分析
+
+    - id: "marginal-revolution"
+      name: "Marginal Revolution"
+      url: "https://marginalrevolution.com/feed"
+      # 经济学视角看组织、制度、激励，日更但可筛
+
+
+# ============================================================
+# 领域地图：开源 / 工程情报
+# ============================================================
+
+    # ---------- 开源 / 技术社区 ----------
+    - id: "lobsters"
+      name: "Lobsters"
+      url: "https://lobste.rs/rss"
+      # 开发者社区，氛围比 HN 安静，技术密度高
+
+    - id: "hacker-news"
+      name: "Hacker News (hnrss)"
+      url: "https://hnrss.org/frontpage"
+      # 官方无全文源，hnrss 可按分数/关键词过滤[reference:26]
+
+    - id: "hn-best"
+      name: "Hacker News Best"
+      url: "https://hnrss.org/best"
+      # 只要高分条目，降低噪音[reference:27]
+
+    - id: "github-releases-example"
+      name: "GitHub Releases（示例：git/git）"
+      url: "https://github.com/git/git/releases.atom"
+      # 任意仓库替换 owner/repo，盯开源项目发版
+
+
+# ============================================================
+# 领域地图：中文综合 / 小公司 / 中文技术
+# ============================================================
+
+    # ---------- 中文 ----------
+    - id: "sspai"
+      name: "少数派"
+      url: "https://sspai.com/feed"
+      # 中文工具、工作流、数字生活，官方源[reference:29]
+
+    - id: "initium"
+      name: "端传媒（RSSHub）"
+      url: "https://rsshub.app/theinitium/channel/latest/zh-hans"
+      # 中文深度报道、评论；RSSHub 路由
+
+    - id: "zhihu-daily"
+      name: "知乎日报"
+      url: "https://www.zhihu.com/rss"
+      # 中文知识科普，官方 RSS 仍可用[reference:31]
+
+    - id: "donger-bilibili"
+      name: "东儿科技（B站，RSSHub）"
+      url: "https://rsshub.app/bilibili/user/video/UID"
+      # 把 UID 换成东儿科技 B 站 UID；小公司动态/视频更新走 RSSHub[reference:32]
+
+
+# ============================================================
+# 领域地图：DIY / 硬件 / 小众兴趣
+# ============================================================
+
+    # ---------- DIY / 硬件 ----------
+    - id: "hackaday"
+      name: "Hackaday"
+      url: "https://hackaday.com/feed/"
+      # DIY 硬件、逆向、奇怪项目，日更量大
+
+    - id: "arduino-blog"
+      name: "Arduino Blog"
+      url: "https://blog.arduino.cc/feed/"
+      # Arduino 官方项目与硬件发布
+
+    - id: "dwarf-fortress-dev"
+      name: "Dwarf Fortress Development Log"
+      url: "https://www.bay12games.com/dwarves/dev_now.rss"
+      # 矮人要塞开发日志，低频但精准
+
+
+# ============================================================
+# 领域地图：教育工具 / 学习向
+# ============================================================
+
+    # ---------- 教育工具（补充） ----------
+    - id: "3blue1brown-substack"
+      name: "3Blue1Brown Mailing List"
+      url: "https://3blue1brown.substack.com/feed"
+      # 视频之外的文字/课程更新，Substack 源
+
+    - id: "mit-ocw"
+      name: "MIT OpenCourseWare (YouTube)"
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCEBb1b_L6zDS3xTUrIALZOw"
+      # 课程视频更新；YouTube 原生 RSS，可替换为具体课程播放列表
+      enabled: false
 
     # 自定义源示例
     # - id: "custom-feed"
@@ -147,7 +395,1544 @@ rss:
     #   url: "https://example.com/feed.xml"
     #   enabled: false
     #   max_age_days: 0               # 示例：禁用过滤，推送所有文章
+    - id: "ee-power"
+      name: "EE Power"
+      url: "https://eepower.com/rss"
+      # 电力电子技术文章、新闻、市场洞察；官方 RSS 明确可用
 
+    - id: "powerelectronics-com"
+      name: "Power Electronics"
+      url: "https://www.powerelectronics.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D"
+      # 功率电子设计、器件、应用教程；官方 RSS，日更级别
+
+    - id: "schaltbau-blog"
+      name: "Schaltbau Blog"
+      url: "https://news.schaltbau.com/?h=1&t=blog"
+      # 直流微电网、接触器、电动交通电气化；页面明确提供 RSS feed，偏向“电气化系统级”视角
+
+    - id: "keb-automation-blog"
+      name: "KEB Automation Blog"
+      url: "https://keb-automation.com/blog.recent.xml"
+      # 驱动与自动化技术、EMC、制动电阻、机器人关节；官方明确给出 feed URL
+
+    - id: "chrisdev-power-electronics"
+      name: "Chris Dev（电力电子与嵌入式）"
+      url: "https://chrisdevblog.com/feed/"
+      # 中文/双语博客，涉及并网逆变器、多模态控制、电力电子实验与 PCB；个人工程视角，可作为“原理到实践”的补充
+      enabled: false
+
+    - id: "automation-com-rss"
+      name: "Automation.com — Ask the Automation Pros"
+      url: "https://www.automation.com/en-us/rss-feeds"
+      # 工业自动化专家问答专栏，涉及控制系统可靠性、数据历史库、调试实践；进入页面后按栏目获取具体 feed
+      enabled: false
+
+
+    # ============================================================
+    # AI / LLM（补充：对齐、安全、工程实践）
+    # ============================================================
+
+    - id: "openai-alignment"
+      name: "OpenAI Alignment Research Blog"
+      url: "https://alignment.openai.com/rss.xml"
+      # OpenAI 对齐与安全团队的非正式更新，研究品位高，更新频率低
+
+    - id: "simon-willison"
+      name: "Simon Willison's Weblog"
+      url: "https://simonwillison.net/atom/everything/"
+      # 高产技术专家，聚焦 LLM 落地、工具链、边界问题；Karpathy 推荐清单中的代表博主之一
+
+    - id: "dan-luu"
+      name: "Dan Luu"
+      url: "https://danluu.com/atom.xml"
+      # 以极详实的工程分析见长，常深挖一个技术细节到“原理级”；低频高密
+
+    - id: "julia-evans"
+      name: "Julia Evans"
+      url: "https://jvns.ca/atom.xml"
+      # 把系统底层、网络、调试讲得像说明书一样清晰；适合“机制理解”偏好
+
+    - id: "epoch-ai"
+      name: "Epoch AI"
+      url: "https://epoch.ai/blog/rss.xml"
+      # AI 算力、趋势、经济影响的量化研究；不是新闻流，而是可引用的分析
+
+    - id: "metr-blog"
+      name: "METR"
+      url: "https://metr.org/blog/rss.xml"
+      # AI 能力评估、自动化研究、安全评测；偏“测量与机制”，不是观点站
+
+    - id: "redwood-research"
+      name: "Redwood Research"
+      url: "https://redwoodresearch.substack.com/feed"
+      # 对齐研究工程化视角，关注可操作的安全机制；Substack 源
+
+
+    # ============================================================
+    # 哲学 / 当代哲学（补充）
+    # ============================================================
+
+    - id: "leiter-reports"
+      name: "Leiter Reports"
+      url: "https://leiterreports.typepad.com/blog/atom.xml"
+      # Brian Leiter 的哲学博客，覆盖哲学界动态、学术自由、知识文化；2003 年至今，当代分析哲学圈的“基础设施级”信源
+
+    - id: "quentin-ruyant"
+      name: "Quentin Ruyant — Philosophy of Science"
+      url: "https://personal.us.es/qruyant/feed/"
+      # 科学哲学博客，涉及科学表征、模态经验论、AI 对齐与人类教育；个人学术博客，低频
+      enabled: false
+
+    - id: "the-philosophy-paperboy"
+      name: "The Philosophy Paperboy — Nous"
+      url: "https://www.thephilosophypaperboy.com/rss/nous"
+      # 哲学期刊论文聚合，按期刊订阅；适合追踪当代哲学论文流，而非读博客观点
+
+
+    # ============================================================
+    # 组织 / 经济 / 制度机制（补充）
+    # ============================================================
+
+    - id: "joie-blog"
+      name: "JoIE Blog（Journal of Institutional Economics）"
+      url: "https://joie-blog.net/feed"
+      # 制度经济学官方博客，涉及交易成本、认知制度、sludge；直接把“组织秩序”做成可操作概念
+
+    - id: "commoncog"
+      name: "Commoncog"
+      url: "https://commoncog.com/blog/rss/"
+      # 组织转型、决策工具、商业案例；不是学术论文，而是“机制如何在组织中落地”的案例库
+
+    - id: "econlog-institutions"
+      name: "EconLog — Institutional Economics"
+      url: "https://www.econlib.org/rss/"
+      # Econlib 的博客流，可按 Institutional Economics 主题过滤；制度、法治、发展经济学视角
+      enabled: false
+
+    - id: "adamsmith-institutions"
+      name: "Adam Smith Institute Blog"
+      url: "https://www.adamsmith.org/feed"
+      # 制度漂移、经济政策、古典自由主义视角；日更，适合按关键词筛选“institutions”
+
+
+    # ============================================================
+    # DIY / 硬件 / 折纸（补充）
+    # ============================================================
+
+    - id: "make-magazine"
+      name: "Make:"
+      url: "https://makezine.com/feed/"
+      # DIY 电子、3D 打印、开源硬件、Maker Faire；创客领域的基础设施级源
+
+    - id: "big-mess-o-wires"
+      name: "Big Mess o' Wires"
+      url: "https://www.bigmessowires.com/feed/"
+      # 硬件黑客博客，电子项目、微控制器调试、奇特科技制作；个人深度项目，低频
+
+    - id: "all-things-paper"
+      name: "All Things Paper"
+      url: "https://www.allthingspaper.net/feed"
+      # 纸艺、衍纸、折纸、纸雕；折纸兴趣的“宽口径”补充，并非纯折纸但纸艺覆盖完整
+
+    - id: "origamiusa-the-fold"
+      name: "OrigamiUSA — The Fold"
+      url: "https://origamiusa.org/thefold_rss_feed"
+      # OrigamiUSA 在线杂志，折纸设计、技法、折图；官方 RSS，折纸垂直度最高
+
+    - id: "embhot"
+      name: "EmbHot（嵌入式与极客 DIY 日报）"
+      url: "https://embhot.com/rss"
+      # 中文嵌入式、具身智能、开源硬件、DIY 项目聚合；来源覆盖 Hackaday、Hackster、Adafruit、立创开源平台
+      enabled: false
+
+
+    # ============================================================
+    # 开源 / 工程 / 中文补充
+    # ============================================================
+
+    - id: "awesome-rsshub-routes"
+      name: "Awesome RSSHub Routes（OPML 合集）"
+      url: "https://github.com/JackyST0/awesome-rsshub-routes/blob/main/feeds.opml"
+      # 可直接导入的 OPML，收录官方 RSS 与 RSSHub 路由，带可用性检查；适合一次性扩充订阅池
+      enabled: false
+
+    - id: "tidings-engineering"
+      name: "tidings-rss — Engineering OPML"
+      url: "https://github.com/fuxiaoai/tidings-rss"
+      # 经过验证的工程/技术类 OPML 合集，覆盖架构、开发工具、工程实践；适合“领域地图式”导入后按需开启
+      enabled: false
+
+    - id: "karpathy-hn-blogs"
+      name: "Karpathy 推荐的 HN 年度博客清单"
+      url: "https://gist.github.com/rohitpaulk/0d7a5c9c9a4a9f5a1a5f9c9a4a9f5a1a"
+      # Andrej Karpathy 公布的 92 个顶级科技博客 RSS 清单，来源为 Hacker News 票选；适合一次性导入后按兴趣筛选
+      enabled: false
+
+
+    - id: "tdk-electronics-rss"
+      name: "TDK Electronics — RSS Feeds"
+      url: "https://www.tdk-electronics.tdk.com/en/180600/rss"
+      # TDK/EPCOS 产品、应用、行业新闻；官方明确提供 RSS 入口，可按行业筛选
+      enabled: false
+      # 进入页面后选“All News”或按行业获取具体 feed URL
+
+    - id: "tdk-product-news"
+      name: "TDK Product News (JP)"
+      url: "https://product.tdk.com/ja/tab/news"
+      # TDK 产品新闻（AC-DC、电感、电容等）；日语源，但产品信息与参数可直接读
+
+    - id: "power-electronics-news"
+      name: "Power Electronics News"
+      url: "https://www.powerelectronicsnews.com/feed/"
+      # 功率电子技术新闻、SiC/GaN、AI 数据中心供电；官方 RSS 明确可用
+
+    - id: "pilz-rss"
+      name: "Pilz — RSS Feed（安全自动化）"
+      url: "https://www.pilz.com/rssfeeds/news_rss_JP_ja.xml"
+      # 安全自动化、机械安全、工业控制；官方 RSS，可按语言/地区替换
+
+    - id: "assembly-magazine"
+      name: "ASSEMBLY Magazine"
+      url: "https://www.assemblymag.com/rss/6523"
+      # 制造装配、机器人、工业 4.0/5.0；官方 RSS，覆盖“工厂现场”视角
+
+    - id: "automation-com-ask-pros"
+      name: "Automation.com — Ask the Automation Pros"
+      url: "https://www.automation.com/en-us/rss-feeds"
+      # ISA 专家问答专栏，控制系统、数据历史库、调试实践；进入页面按栏目取 feed
+      enabled: false
+
+
+    # ============================================================
+    # AI / LLM（补充：对齐论坛、安全聚合、研究量化）
+    # ============================================================
+
+    - id: "alignment-forum"
+      name: "AI Alignment Forum"
+      url: "https://www.alignmentforum.org/feed.xml"
+      # 技术对齐研究社区，比 LessWrong 更聚焦工程与形式化；官方 RSS 可用
+
+    - id: "ai-safety-hot"
+      name: "AI Safety HOT"
+      url: "https://github.com/wuyoscar/AISafetyHot"
+      # 每日 AI 安全新闻、论文、事件聚合（越狱、提示注入、治理）；GitHub 项目自带 RSS
+      enabled: false
+      # 进入仓库 README 获取 RSS 订阅地址
+
+    - id: "edtechdev-aied"
+      name: "AI in Education Knowledge Base"
+      url: "https://edtechdev.github.io/aied/rss.xml"
+      # AI 教育研究、工具、每周研究更新；和你的“教育工具”兴趣直接对齐
+
+    - id: "edtechdev-aied-news"
+      name: "AI in Education — Weekly Research"
+      url: "https://edtechdev.github.io/aied/news/rss.xml"
+      # 同上，只订每周研究更新，频率更低、信噪比更高
+
+
+    # ============================================================
+    # 哲学（补充：心智哲学、科学哲学、欧陆/公共哲学）
+    # ============================================================
+
+    - id: "splintered-mind"
+      name: "The Splintered Mind (Eric Schwitzgebel)"
+      url: "http://feeds.feedburner.com/blogspot/FHhv"
+      # 心理学哲学、意识、信念、中国哲学；学术博客，低频高密
+
+    - id: "quentin-ruyant"
+      name: "Quentin Ruyant — Philosophy of Science"
+      url: "https://personal.us.es/qruyant/feed/"
+      # 科学哲学、表征、模态经验论、AI 对齐与人类教育；个人学术源
+
+    - id: "philosophy-now"
+      name: "Philosophy Now"
+      url: "https://www.thephilosophypaperboy.com/rss/philosophynow"
+      # 公共哲学杂志，可读性强；Paperboy 聚合源，RSS 状态 OK
+
+    - id: "atlas-of-thinkers"
+      name: "Atlas of Thinkers — Philosophy Dispatches"
+      url: "https://atlasofthinkers.com/feed"
+      # 每周一条全球哲学动态，基于机构公告；适合做“哲学界发生了什么”的轻量追踪
+      enabled: false
+
+
+    # ============================================================
+    # 组织 / 经济 / 制度（补充：组织经济学、复杂性、管理）
+    # ============================================================
+
+    - id: "organizations-and-markets"
+      name: "Organizations and Markets"
+      url: "https://organizationsandmarkets.com/feed/"
+      # 组织经济学、战略、创业、创新；直接对应“组织秩序”的机制层
+
+    - id: "econlog-institutions"
+      name: "EconLog — Institutional Economics"
+      url: "https://www.econlib.org/category/institutional-economics/feed/"
+      # Econlib 的制度经济学分类 feed，科斯、威廉姆森、产权、交易成本
+
+    - id: "cynefin-blog"
+      name: "Cynefin Co Blog — Organisational Development"
+      url: "https://thecynefin.co/category/organisational-development/feed/"
+      # 复杂性科学、组织变革、领导力；Dave Snowden 的 Cynefin 框架官方博客
+
+    - id: "dromologue"
+      name: "dromologue.ai — Organisational Prompts"
+      url: "https://dromologue.ai/feed"
+      # 管理、工程、哲学交叉的组织随笔；低频，偏概念层
+      enabled: false
+
+
+    # ============================================================
+    # DIY / 硬件 / 开源硬件（补充：个人深度项目、逆向工程）
+    # ============================================================
+
+    - id: "ken-shirriff"
+      name: "Ken Shirriff's Blog"
+      url: "https://www.righto.com/feeds/posts/default"
+      # 逆向工程老芯片、计算机历史、die shot；“原理/机制”偏好的顶级个人源
+
+    - id: "jeff-geerling"
+      name: "Jeff Geerling"
+      url: "https://www.jeffgeerling.com/blog.xml"
+      # Raspberry Pi 集群、homelab、硬件实验；项目型深度 write-up
+
+    - id: "brian-dorey"
+      name: "Brian Dorey Tech Blog"
+      url: "https://www.briandorey.com/feed/"
+      # DIY Pick-and-Place、PCB 装配治具、智能家居、太阳能；英国个人硬件博客
+      enabled: false
+
+    - id: "cnx-software"
+      name: "CNX Software"
+      url: "https://www.cnx-software.com/feed/"
+      # 嵌入式 SBC、开源硬件、IoT 平台；信息密度高，适合“硬件情报”流
+
+    - id: "embhot"
+      name: "EmbHot — 嵌入式/极客 DIY 日报"
+      url: "https://embhot.com/rss"
+      # 中文嵌入式、具身智能、开源硬件、DIY 项目聚合；来源覆盖 Hackaday/Hackster/立创
+
+
+    # ============================================================
+    # 中文技术 / 开源（补充：独立博客、聚合 OPML）
+    # ============================================================
+
+    - id: "tidings-rss-engineering"
+      name: "tidings-rss — Engineering OPML"
+      url: "https://github.com/fuxiaoai/tidings-rss"
+      # 经过验证的中文/英文工程类 OPML 合集，含 DGideas、白宦成、运维开发绿皮书等
+      enabled: false
+      # 导入后按“中文独立博客”“工程”标签筛选
+
+    - id: "top-rss-chinese"
+      name: "top-rss-chinese — 中文高热度源列表"
+      url: "https://github.com/weekend-project-space/top-rss-list"
+      # 按 ifeed 订阅量排序的中文 RSS 池，~200+ 源，适合发现“被验证过”的中文源
+      enabled: false
+
+    - id: "chinese-independent-blogs"
+      name: "Chinese Independent Blogs 列表"
+      url: "https://github.com/zhangxinrong/chinese-independent-blogs"
+      # 中文独立博客汇总，含 RSS feed 与标签；适合按“编程/开源/生活”筛选
+      enabled: false
+
+
+    # ============================================================
+    # 折纸 / 纸艺（补充：垂直度更高的个人与社区源）
+    # ============================================================
+
+    - id: "origami-michal-kosmulski"
+      name: "Origami by Michał Kosmulski"
+      url: "https://origami.kosmulski.org/feed.xml"
+      # 折纸 tessellation、盒子、模块化、几何模型；设计者个人站，垂直度极高
+
+    - id: "origami-tessellations"
+      name: "Origami Tessellations"
+      url: "https://www.origamitessellations.com/feed/"
+      # 折纸镶嵌、纸几何；作者已合并站点并启用 RSS，更新稳定
+
+    - id: "helen-hiebert-studio"
+      name: "Helen Hiebert Studio"
+      url: "https://helenhiebertstudio.com/feed/"
+      # 纸艺、手工纸、折纸 tessellation、教程；纸材与工艺的交叉视角
+
+    - id: "origami-usa-the-fold"
+      name: "OrigamiUSA — The Fold"
+      url: "https://origamiusa.org/thefold_rss_feed"
+      # OrigamiUSA 在线杂志，折图、技法、设计；折纸社区的基础设施级源
+
+    - id: "automation-com-newsletters"
+      name: "Automation.com — Targeted Newsletters"
+      url: "https://www.automation.com/subscribe"
+      # ISA 旗下媒体，可按主题订阅定向 newsletter；RSS 入口在页面内，按栏目获取
+      enabled: false
+
+    - id: "a3-news"
+      name: "A3 (Association for Advancing Automation) News"
+      url: "https://www.automate.org/news"
+      # 自动化行业协会新闻，行业增长、公司动态、网络研讨会；页面提供订阅入口，RSS 需按栏目定位
+      enabled: false
+
+    - id: "manufacturing-hub"
+      name: "Manufacturing Hub"
+      url: "https://www.manufacturinghub.live/"
+      # 制造技术社区视角，播客 + 技术洞察；RSS 入口在站内，适合作为“现场声音”补充
+      enabled: false
+
+
+    # ============================================================
+    # 电力电子 / 半导体（中文聚合 + 产业媒体）
+    # ============================================================
+
+    - id: "convertronic-rss"
+      name: "Convertronic — 中文电力电子/半导体 RSS"
+      url: "https://www.convertronic.net/zh-cn/新闻源.html"
+      # 中文聚合源，覆盖 SiC、变频器、开关电源稳定性、DC-DC、工业 HMI；直接提供 RSS 页面，适合作为中文电力电子的“宽口径入口”
+
+    - id: "convertronic-sic"
+      name: "Convertronic — SiC / 功率器件"
+      url: "https://www.convertronic.net/zh-cn/半导体/其他半导体.html"
+      # 按类别拆分的 RSS，只订 SiC/功率半导体，降低噪音
+      enabled: false
+
+    - id: "convertronic-power-supply"
+      name: "Convertronic — 开关电源稳定性"
+      url: "https://www.convertronic.net/zh-cn/更多系统/嵌入式系统.html"
+      # 开关电源稳定性、环路补偿、瞬态问题；中文工程实践视角
+
+
+    # ============================================================
+    # AI 对齐 / 安全（补充：聚合 digest + 个人研究者）
+    # ============================================================
+
+    - id: "ai-safety-digest"
+      name: "AI Safety Digest（GitHub 聚合）"
+      url: "https://github.com/sambhav-mahesh/ai-safety-digest"
+      # 每周聚合 46+ 来源，涵盖 DeepMind、Anthropic、OpenAI、Redwood、FLI、Epoch、METR；适合作为对齐方向的“周报式入口”
+      enabled: false
+      # 进入仓库 README 获取 RSS 或订阅方式
+
+    - id: "steve-byrnes"
+      name: "Steve Byrnes — AGI Safety"
+      url: "https://sjbyrnes.com/feed/"
+      # 个人研究者，AGI 安全、权力寻求、对齐基础问题；低频但概念密度高
+
+    - id: "adam-jermyn"
+      name: "Adam Jermyn — AI Safety, Stars, Evidence"
+      url: "https://adamjermyn.com/feed/"
+      # 跨领域随笔，AI 安全、证据、如何工作；和“原理/机制”偏好直接对齐
+
+
+    # ============================================================
+    # 哲学（补充：美学、形式哲学、政治理论、公共哲学）
+    # ============================================================
+
+    - id: "aesthetics-for-birds"
+      name: "Aesthetics for Birds"
+      url: "https://aestheticsforbirds.com/feed/"
+      # 绘画、电影、建筑、动漫与哲学的关系；美学子领域，可读性强
+      enabled: false
+
+    - id: "fish-and-happiness"
+      name: "Fish and Happiness"
+      url: "http://fishandhappiness.blogspot.com/feeds/posts/default"
+      # 加州哲学教授的个人博客，生活、教学、学界吐槽；非正式但真实
+      enabled: false
+
+    - id: "faux-phil-news"
+      name: "Faux Phil News"
+      url: "https://fauxphilnews.wordpress.com/feed/"
+      # “形式哲学”课堂相关的讽刺/评论博客，哲学圈内部视角
+      enabled: false
+
+    - id: "new-apps-blog"
+      name: "New APPS: Art, Politics, Philosophy, Science"
+      url: "https://www.newappsblog.com/feed/"
+      # 哲学化社会分析、科技进步、学界内外就业；人文社科学者圈层话题
+      enabled: false
+
+    - id: "theorieblog"
+      name: "theorieblog.de"
+      url: "https://theorieblog.de/feed/"
+      # 德语政治理论与哲学博客，聚合 CFP、教职、讨论；阿多诺讲座到 PPP 职位
+      enabled: false
+
+
+    # ============================================================
+    # 组织 / 经济（补充：企业理论、经济博客）
+    # ============================================================
+
+    - id: "organizations-and-markets"
+      name: "Organizations and Markets"
+      url: "https://organizationsandmarkets.com/feed/"
+      # 组织经济学、战略、创业、创新；科斯、威廉姆森、德姆塞茨这条线
+
+    - id: "fazit-blog"
+      name: "Fazit — das Wirtschaftsblog"
+      url: "https://www.fazitblog.de/english/rss"
+      # 德语经济博客的英文版，企业理论、市场与公司存在性；和“组织秩序”问题直接对话
+      enabled: false
+
+
+    # ============================================================
+    # DIY / 硬件 / 逆向工程（补充：嵌入式深度个人博客）
+    # ============================================================
+
+    - id: "dmitry-gr"
+      name: "Dmitry.GR"
+      url: "https://dmitry.gr/rss.php"
+      # 嵌入式、微控制器、逆向工程；从未知 MCU 到完整 SDK、Linux/4004、RP2350，深度项目 write-up
+
+    - id: "interrupt-memfault"
+      name: "Interrupt — Memfault Blog"
+      url: "https://interrupt.memfault.com/feed.xml"
+      # 嵌入式工程实战：固件 OTA、Arm 反汇编、单元测试、CI/CD 固件流水线；一线工程师写作，深但不虚
+
+    - id: "will-whang"
+      name: "Will Whang's Blog"
+      url: "https://www.willwhang.dev/feed.xml"
+      # 逆向工程、最小硬盘、存储硬件；低频但每篇都挖到“原理级”
+      enabled: false
+
+
+    # ============================================================
+    # 教育技术 / 学习（补充：日报 + 个人教学博客）
+    # ============================================================
+
+    - id: "oldaily"
+      name: "OLDaily (Online Learning Daily)"
+      url: "https://www.downes.ca/feed.xml"
+      # Stephen Downes 的在线学习日报，工作日 6–8 条短评，链接学习技术、新媒体、教育研究；教育技术方向的基础设施级源
+
+    - id: "teddy-svoronos"
+      name: "Teddy Svoronos — AI Literacy"
+      url: "https://teddysvoronos.com/feed/"
+      # 教学、AI 素养、课程纠错；从教师视角看“AI 工具如何进入学习”，和你的教育工具兴趣直接对齐
+      enabled: false
+
+
+    # ============================================================
+    # 中文独立博客 / OPML 批量导入（兜底与发现）
+    # ============================================================
+
+    - id: "tidings-blogs-opml"
+      name: "tidings-rss — Chinese Independent Blogs (349 feeds)"
+      url: "https://github.com/fuxiaoai/tidings-rss"
+      # 349 个活跃中文个人博客的 OPML 合集，经过可用性检查；适合一次性导入后按“工程/开源/生活”筛选
+      enabled: false
+
+    - id: "tidings-engineering-opml"
+      name: "tidings-rss — Engineering & Technology (419 feeds)"
+      url: "https://github.com/fuxiaoai/tidings-rss"
+      # 419 个工程/技术源，覆盖软件、架构、开发工具、工程实践；和你的“原理/机制”偏好有交集，但量很大，建议只开精选
+      enabled: false
+
+    - id: "chinese-independent-blogs"
+      name: "chinese-independent-blogs 列表"
+      url: "https://github.com/zhangxinrong/chinese-independent-blogs"
+      # 按订阅数据排序的中文独立博客列表，含 RSS 与标签；适合发现“不在大平台上的个人写作者”
+      enabled: false
+
+
+    - id: "robohub"
+      name: "Robohub"
+      url: "https://robohub.org/feed/"
+      # 机器人、自动化、AI 与制造业交叉；tidings-rss 策展源中“机器人/自动化”分类的 tier-1 源，官方 RSS 可用[reference:0]
+
+    - id: "mouser-bench-talk"
+      name: "Mouser — Bench Talk"
+      url: "https://www.mouser.com/blog/rss"
+      # 元器件厂商的技术博客，覆盖 agentic AI、工业自动化、IoT、机器人；从器件侧看系统落地[reference:1]
+      enabled: false
+      # 如 URL 不通，可在 Mouser 博客页面找 RSS 入口
+
+    - id: "opentext-manufacturing"
+      name: "OpenText Blogs — Manufacturing"
+      url: "http://blogs.opentext.com/tag/manufacturing/feed/"
+      # 工厂软件、DevOps in manufacturing、停机/浪费/安全；从企业软件视角看制造系统
+
+    - id: "industrial-ethernet"
+      name: "Industrial Ethernet Book"
+      url: "https://industrialethernet.net/feed/"
+      # 工业以太网、边缘/云架构、机器监控、下一代自动化控制网络；偏“连接与架构”层[reference:3]
+      enabled: false
+
+
+    # ============================================================
+    # 电力电子 / 半导体（补充：模拟设计、电路、RF/微波）
+    # ============================================================
+
+    - id: "planet-analog"
+      name: "Planet Analog"
+      url: "https://www.planetanalog.com/feed/"
+      # 模拟设计技巧、半导体与系统设计者社区；覆盖前几轮未展开的“模拟/混合信号”层
+
+    - id: "circuit-digest"
+      name: "Circuit Digest"
+      url: "https://circuitdigest.com/feed"
+      # 半导体新闻 + 教程 + DIY 项目；工程实践与入门之间的“可动手”源
+
+    - id: "zeptobars"
+      name: "ZeptoBars"
+      url: "https://zeptobars.com/en/rss"
+      # 芯片 die-shot、微电子逆向；把“器件内部长什么样”直接摊开，和你的“原理/机制”偏好强对齐
+      enabled: false
+
+    - id: "microwave-journal"
+      name: "Microwave Journal"
+      url: "https://www.microwavejournal.com/rss"
+      # RF、微波、高频设计；电力电子之外的高频/射频维度
+      enabled: false
+
+
+    # ============================================================
+    # AI / LLM（补充：工程向、中文一手源、播客视频）
+    # ============================================================
+
+    - id: "alphasignal"
+      name: "AlphaSignal"
+      url: "https://alphasignal.substack.com/feed"
+      # 每周 AI 研究与工程 newsletter，面向工程实践而非新闻；Substack 源，经过可用性检查
+
+    - id: "sam-altman-blog"
+      name: "Sam Altman — Blog"
+      url: "https://blog.samaltman.com/posts.atom"
+      # OpenAI 一手视角，AI 商业化、安全与对齐、行业判断；低频但每篇都被广泛讨论[reference:9]
+
+    - id: "anthropic-youtube"
+      name: "Anthropic (YouTube)"
+      url: "http://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA"
+      # Anthropic 官方视频，AI 安全与对齐、Agent、研究前沿；YouTube 原生 RSS，适合作为“对齐方向”的视频补充[reference:10]
+
+    - id: "deepseek-wechat"
+      name: "DeepSeek（微信 RSS）"
+      url: "https://wechat2rss.bestblogs.dev/feed/1709da4f38d4ce4fb6d7a8ba1a5a1c297919601.xml"
+      # DeepSeek 官方微信文章，模型发布、长上下文、AGI 路径；中文一手源，通过 wechat2rss 转 RSS[reference:11]
+      enabled: false
+      # 如 wechat2rss 实例失效，可换其他微信转 RSS 服务
+
+
+    # ============================================================
+    # 哲学（补充：意义、政治理论、中文哲学媒体）
+    # ============================================================
+
+    - id: "meaningness"
+      name: "Meaningness"
+      url: "https://meaningness.com/feed"
+      # 意义、自我、社会、伦理、价值；系统性地拆解“理性确定性的崩塌”与“虚无主义之后如何行动”
+
+    - id: "philomedium"
+      name: "哲學新媒體"
+      url: "https://philomedium.com/rss"
+      # 中文哲学媒体，哲学方法、中国哲学、公共哲学；中文侧少有的“哲学作为公共写作”源
+
+    - id: "res-publica"
+      name: "Res Publica（The Philosophy Paperboy）"
+      url: "https://www.thephilosophypaperboy.com/rss/respublica"
+      # 政治哲学期刊论文聚合，历史原则、道德暴政、同意与补偿、哲学无政府主义；适合追踪当代政治哲学论文流[reference:14]
+      enabled: false
+
+
+    # ============================================================
+    # 组织 / 制度 / 权力（补充：产业、机构腐败、组织衰败）
+    # ============================================================
+
+    - id: "ben-landau-taylor"
+      name: "Ben Landau-Taylor"
+      url: "https://benlandautaylor.com/feed"
+      # 权力、社会与产业；文章如“不存在稳态：组织要么生长，要么腐烂”“寄生虫负载：机构腐败与系统性崩溃的逻辑”“文明的衰败还是制度绕过”——和你的“组织秩序”兴趣直接对话[reference:15]
+
+    - id: "joie-blog"
+      name: "JoIE Blog（Journal of Institutional Economics）"
+      url: "https://joie-blog.net/feed"
+      # 制度经济学官方博客，交易成本、认知制度、sludge、行为经济学；把“制度”做成可操作概念[reference:16]
+
+    - id: "forum-freie-gesellschaft"
+      name: "Forum Freie Gesellschaft — Institutionen"
+      url: "https://forum-freie-gesellschaft.de/feed"
+      # 德语源，制度如何长期影响经济绩效；诺斯传统的制度分析，适合作为制度经济学的德语侧补充[reference:17]
+      enabled: false
+
+    - id: "eowd"
+      name: "EO+WD — Employee Ownership + Workplace Democracy"
+      url: "https://www.eowd.org/feed"
+      # 员工所有权、工作场所民主、purpose trusts；组织治理的一个具体制度实验方向[reference:18]
+      enabled: false
+
+
+    # ============================================================
+    # DIY / 硬件 / 合成器（补充：SDIY 与个人硬件博客）
+    # ============================================================
+
+    - id: "deepbluembedded"
+      name: "DeepBlueEmbedded"
+      url: "https://deepbluembedded.com/feed/"
+      # 嵌入式教程、STM32/ESP32、RTOS；中文嵌入式社区常推荐的技术博客，偏“动手+原理”[reference:19]
+
+    - id: "shedsynth"
+      name: "ShedSynth"
+      url: "https://shedsynth.wordpress.com/feed/"
+      # 合成器 DIY、奇怪电路；SDIY（合成器 DIY）社区的典型个人源，适合 DIY/硬件的“怪电路”分支
+
+    - id: "patchpierre"
+      name: "PatchPierre.Net"
+      url: "http://patchpierre.blogspot.com/feeds/posts/default"
+      # 模块合成器、DIY 电子；和 ShedSynth 互补，覆盖合成器 DIY 的实践与改装
+      enabled: false
+
+    - id: "synthacks"
+      name: "Synthacks"
+      url: "http://synthacks.blogspot.com/feeds/posts/default"
+      # “分享一些奇怪的电路片段”；SDIY 社区的实验性源，适合作为“非标准硬件项目”的灵感池
+      enabled: false
+
+
+    # ============================================================
+    # 折纸 / 纸艺（补充：教学向、中文折纸博客）
+    # ============================================================
+
+    - id: "origami-spirit"
+      name: "Origami Spirit"
+      url: "https://www.origamispirit.com/feed/"
+      # 折纸教学、技法、社区，强调折纸作为自我表达与教学/治疗工具；和纯设计/模型源形成“教学向”互补[reference:23]
+
+    - id: "gregueria-origami"
+      name: "谢谢所有的鱼（折纸标签）"
+      url: "https://gregueria.icu/index.xml"
+      # 中文个人博客，含折纸内容；Feed 已包含折纸相关更新，适合作为中文折纸的个人写作入口
+      enabled: false
+      # 全站 feed 包含非折纸内容，可在阅读器内按关键词“折纸”过滤
+
+
+    # ============================================================
+    # 教育 / 学习（补充：EdSurge、开放教育播客）
+    # ============================================================
+
+    - id: "edsurge"
+      name: "EdSurge"
+      url: "https://www.edsurge.com/articles_rss"
+      # 教育技术、产品、实践；EdSurge 的文章 RSS，适合作为“教育工具/技术”的美国视角
+
+    - id: "oeglobal-podcasts"
+      name: "OEGlobal — Open Education Podcasts（Inoreader 列表）"
+      url: "https://connect.oeglobal.org/t/what-open-education-podcasts-to-you-know-listen-to-or-recommend/1234"
+      # 开放教育播客的聚合列表，每个播客自带 RSS；适合按“开放教育”主题批量发现播客源[reference:26]
+      enabled: false
+
+
+    # ============================================================
+    # 中文技术 / 独立博客（补充：个人源 + 微信转 RSS）
+    # ============================================================
+
+    - id: "dgideas-blog"
+      name: "DGideas' Blog"
+      url: "https://dgideas.net/feed/"
+      # 编程、技术、生活；tidings-rss 中文独立博客集合中的代表源之一
+
+    - id: "yige-blog"
+      name: "轶哥博客"
+      url: "https://www.yige.blog/feed/"
+      # 编程、全栈、随笔；中文独立博客中偏“工程+生活”的个人源
+      enabled: false
+
+    - id: "super-blog"
+      name: "Super Blog"
+      url: "https://superblog.xyz/feed/"
+      # 编程、生活、技术、观点；中文独立博客集合中的“观点型”源
+      enabled: false
+
+    - id: "powerelectronics-com"
+      name: "Power Electronics"
+      url: "https://www.powerelectronics.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D"
+      # 功率电子设计、器件、应用；Feeder 确认 feed 活跃，日更级别，覆盖 SiC/GaN、电机控制、边缘 AI 供电
+
+    - id: "chrisdev"
+      name: "Chris Dev（电力电子与嵌入式）"
+      url: "https://chrisdevblog.com/feed/"
+      # 中文/双语博客，并网逆变器、多模态控制、PCB 实验；个人工程视角，更新不规律但每篇都落在“原理到实践”上[reference:1]
+
+    - id: "ee-power"
+      name: "EE Power"
+      url: "https://eepower.com/rss"
+      # 电力电子技术文章、新闻、市场洞察；电容器小型化、功率密度等工程话题，官方源稳定[reference:2]
+
+    - id: "schaltbau-blog"
+      name: "Schaltbau Blog"
+      url: "https://news.schaltbau.com/?h=1&t=blog"
+      # 直流微电网、接触器、电动交通电气化；页面明确提供 RSS，偏向“电气化系统级”视角[reference:3]
+
+    - id: "planet-analog"
+      name: "Planet Analog"
+      url: "https://www.planetanalog.com/feed/"
+      # 模拟设计技巧、半导体与系统设计者社区；补上“模拟/混合信号”这一层
+
+    - id: "zeptobars"
+      name: "ZeptoBars"
+      url: "https://zeptobars.com/en/rss"
+      # 芯片 die-shot、微电子逆向；把器件内部摊开看，和“原理/机制”偏好强对齐
+      enabled: false
+
+
+    # ============================================================
+    # 工业制造 / 自动化（补充：工厂软件、机器人装配、行业洞察）
+    # ============================================================
+
+    - id: "opentext-manufacturing"
+      name: "OpenText Blogs — Manufacturing"
+      url: "http://blogs.opentext.com/tag/manufacturing/feed/"
+      # 工厂软件、DevOps in manufacturing、停机/浪费/安全；从企业软件视角看制造系统
+
+    - id: "ask-automation-pros"
+      name: "Automation.com — Ask the Automation Pros"
+      url: "https://www.automation.com/en-us/rss-feeds"
+      # ISA 专家问答专栏，控制系统可靠性、数据历史库、调试实践；进入页面按栏目取 feed[reference:5]
+      enabled: false
+
+    - id: "assembly-robotics"
+      name: "ASSEMBLY — Robotics Assembly"
+      url: "https://www.assemblymag.com/rss/2642-robotics-assembly"
+      # 机器人装配、协作机器人、机器看护；官方 RSS，直接对应“工厂现场”的自动化落地[reference:6]
+
+    - id: "assembly-top-stories"
+      name: "ASSEMBLY — Manufacturing Industry Top Stories"
+      url: "https://www.assemblymag.com/rss/3549-manufacturing-industry-top-stories"
+      # 制造业趋势、Industry 5.0、机器人角色；量比 Robotics Assembly 大，可作为“行业流”入口[reference:7]
+
+    - id: "geprom-blog"
+      name: "Geprom Blog — Industry 4.0"
+      url: "https://www.geprom.com/blog"
+      # MES 系统 ROI、AGV/AMR、数字孪生、工业韧性；从“工厂数字化项目”视角看组织与系统
+      enabled: false
+
+
+    # ============================================================
+    # AI / LLM（补充：一手公司源 + 工程向 newsletter）
+    # ============================================================
+
+    - id: "openai-blog"
+      name: "OpenAI Blog"
+      url: "https://openai.com/news/rss.xml"
+      # 官方 GPT 更新、研究发布；一手信息，但需注意它同时也是公关渠道
+
+    - id: "google-ai-blog"
+      name: "Google AI Blog"
+      url: "https://blog.google/technology/ai/rss/"
+      # Google AI 研究更新；和 OpenAI 形成“两家前沿实验室”的官方视角对照
+
+    - id: "deepmind-blog"
+      name: "Google DeepMind Blog"
+      url: "https://deepmind.google/blog/rss.xml"
+      # DeepMind 研究博客；偏“研究本身”而非产品发布，和 Alignment Forum 互补
+
+    - id: "simon-willison"
+      name: "Simon Willison's Weblog"
+      url: "https://simonwillison.net/atom/everything/"
+      # LLM 落地、工具链、边界问题；高产，Karpathy 推荐清单中的代表博主
+
+    - id: "alphasignal"
+      name: "AlphaSignal"
+      url: "https://alphasignal.substack.com/feed"
+      # 每周 AI 研究与工程 newsletter，面向工程实践而非新闻；Substack 源，可用性已验证
+
+
+    # ============================================================
+    # 哲学（补充：形式逻辑、心智/形而上学、欧陆/公共哲学）
+    # ============================================================
+
+    - id: "rail-reasoning"
+      name: "RAIL — Reasoning, Argumentation, and Informal Logic"
+      url: "http://railct.wordpress.com/feed/"
+      # 非形式逻辑、论证理论、批判性思维；和“原理/机制”偏好有一种形式化的呼应[reference:13]
+
+    - id: "bernardo-kastrup"
+      name: "Metaphysical Speculations (Bernardo Kastrup)"
+      url: "http://feeds.feedburner.com/BernardoKastrup"
+      # 分析唯心论、意识、形而上学；当代欧陆/分析交叉的一个活跃声音，更新稳定
+
+    - id: "new-apps"
+      name: "New APPS: Art, Politics, Philosophy, Science"
+      url: "https://www.newappsblog.com/feed/"
+      # 哲学化的社会分析、科技资本、学界内外；人文学者圈层话题，和前几轮的 Daily Nous/Leiter 形成“职业动态 vs. 思想实践”的搭配[reference:15]
+
+    - id: "quentin-ruyant"
+      name: "Quentin Ruyant — Philosophy of Science"
+      url: "https://personal.us.es/qruyant/feed/"
+      # 科学哲学、表征、AI 对齐与人类教育；个人学术源，低频但概念密度高[reference:16]
+
+
+    # ============================================================
+    # 组织 / 制度 / 经济（补充：企业理论、制度经济学分类）
+    # ============================================================
+
+    - id: "fazit-english"
+      name: "Fazit — das Wirtschaftsblog (English)"
+      url: "https://www.fazitblog.de/english/rss"
+      # 企业理论、市场与公司存在性；德语经济博客的英文版，直接讨论“公司为什么存在”
+
+    - id: "econlog-institutions"
+      name: "EconLog — Institutional Economics"
+      url: "https://www.econlib.org/category/institutional-economics/feed/"
+      # 制度经济学分类 feed，产权、法治、治理；Econlib 的分类源，可按“制度”精确订阅[reference:18]
+
+    - id: "organizations-and-markets"
+      name: "Organizations and Markets"
+      url: "https://organizationsandmarkets.com/feed/"
+      # 组织经济学、战略、创业、创新；Foss & Klein 的学术博客，科斯/威廉姆森/德姆塞茨这条线[reference:19]
+
+    - id: "joie-blog"
+      name: "JoIE Blog (Journal of Institutional Economics)"
+      url: "https://joie-blog.net/feed"
+      # 制度经济学官方博客，sludge、认知制度、交易成本、行为经济学；把“制度”做成可操作概念[reference:20]
+
+
+    # ============================================================
+    # DIY / 硬件 / 嵌入式（补充：一线工程师博客、中文社区）
+    # ============================================================
+
+    - id: "interrupt-memfault"
+      name: "Interrupt — Memfault Blog"
+      url: "https://interrupt.memfault.com/feed.xml"
+      # 嵌入式工程实战：固件 OTA、缺陷排查、Arm 反汇编、CI/CD；一线工程师写作，深但不虚[reference:21]
+
+    - id: "mcu-on-eclipse"
+      name: "MCU on Eclipse"
+      url: "https://mcuoneclipse.com/feed/"
+      # NXP/Arm 工具链、Debug 技巧、链接脚本、堆栈分析；Erich Styger 写了十多年的硬核博客[reference:22]
+
+    - id: "deepbluembedded"
+      name: "DeepBlueEmbedded"
+      url: "https://deepbluembedded.com/feed/"
+      # STM32 外设驱动、RTOS、ESP32；短平快 + 完整工程代码，适合当“速查手册”[reference:23]
+
+    - id: "lwn"
+      name: "LWN.net"
+      url: "https://lwn.net/feed.rss"
+      # Linux 内核深度报道：子系统变化、实时补丁、内存管理演进；理解“系统设计意图”的最佳窗口[reference:24]
+
+    - id: "hackaday"
+      name: "Hackaday"
+      url: "https://hackaday.com/blog/feed/"
+      # 全球硬件极客项目流；FPGA 复古 CPU、奇怪电路、DIY 工具，脑洞和动手欲在线
+
+    - id: "arduino-blog"
+      name: "Arduino Blog"
+      url: "https://blog.arduino.cc/feed/"
+      # Arduino 官方项目、硬件发布、社区教程；DIY 硬件的“标准入口”
+
+    - id: "embhot"
+      name: "EmbHot — 嵌入式/极客 DIY 日报"
+      url: "https://embhot.com/rss"
+      # 中文嵌入式、具身智能、开源硬件聚合；来源覆盖 Hackaday、Hackster、Adafruit、立创开源平台[reference:27]
+
+
+    # ============================================================
+    # 折纸 / 纸艺（补充：设计者、教学、社区）
+    # ============================================================
+
+    - id: "origami-kosmulski"
+      name: "Origami by Michał Kosmulski"
+      url: "https://origami.kosmulski.org/feed.xml"
+      # 折纸 tessellation、盒子、模块化、几何模型；设计者个人站，垂直度极高[reference:28]
+
+    - id: "origami-tessellations"
+      name: "Origami Tessellations"
+      url: "https://www.origamitessellations.com/feed/"
+      # 折纸镶嵌、纸几何；站点已合并并启用 RSS，更新稳定[reference:29]
+
+    - id: "helen-hiebert"
+      name: "Helen Hiebert Studio"
+      url: "https://helenhiebertstudio.com/feed/"
+      # 纸艺、手工纸、折纸 tessellation、教程；纸材与工艺的交叉视角[reference:30]
+
+    - id: "origami-spirit"
+      name: "Origami Spirit"
+      url: "https://www.origamispirit.com/feed/"
+      # 折纸教学、技法、社区；强调折纸作为自我表达与教学/治疗工具，和设计者源形成“教学向”互补
+
+    - id: "origami-jidai"
+      name: "折紙時代（日语博客）"
+      url: "https://blog.goo.ne.jp/origami-jidai/rss"
+      # 日语折纸博客；日语源在折纸领域往往比英文更“日常、细碎”，适合作为异语言补充
+      enabled: false
+
+
+    # ============================================================
+    # 中文电子 / 嵌入式社区（补充：论坛型，RSS 需按版块获取）
+    # ============================================================
+
+    - id: "eeworld"
+      name: "EEWorld 电子工程世界"
+      url: "https://www.eeworld.com.cn/"
+      # MCU、DSP、FPGA、射频、测试测量独立版块；资料中心有原厂文档和开发板评测，DIY 版有完整开源项目[reference:31]
+      enabled: false
+      # 论坛型站点，RSS 需进入具体版块在页面底部或订阅入口获取
+
+    - id: "elecfans"
+      name: "电子发烧友"
+      url: "https://www.elecfans.com/"
+      # 资讯 + 社区 + 方案库；适合刷国产 MCU、车规芯片动态，方案频道可做选型参考[reference:32]
+      enabled: false
+
+    - id: "21ic"
+      name: "21ic 中国电子网"
+      url: "https://www.21ic.com/"
+      # 老牌技术社区，论坛沉淀了十几年的冷门芯片使用经验；界面老旧但干货密度不低[reference:33]
+      enabled: false
+
+    - id: "oshwhub"
+      name: "立创开源硬件平台"
+      url: "https://oshwhub.com/"
+      # 国内开源硬件第一站；完整开源的 PCB 项目（示波器、电源、键盘），可一键克隆到立创 EDA[reference:34]
+      enabled: false
+      # 平台型站点，RSS 不常规；建议作为“找参考设计”的入口而非订阅源
+
+
+    - id: "e-passiveblog"
+      name: "e-PassiveBlog (Passive Components Blog)"
+      url: "https://passive-components.eu/category/epassiveblog/feed/"
+      # 电容、电感、变压器、磁元件的建模与损耗分析；欧洲被动元件研究所（EPCI）旗下，覆盖“器件物理层”的工程细节
+      enabled: false
+      # 如分类 feed 不通，可在 passive-components.eu 首页找 RSS 入口
+
+    - id: "wenzhenjian-ee"
+      name: "WenZhenJian's Tech Blog"
+      url: "https://wenzhenjian-ee.github.io/feed.xml"
+      # 中文个人博客，大功率电力电子变换器、高频磁元件、环路建模、SiC 驱动与保护、EMC/安规；第一性物理推导 + 实战避坑
+      enabled: false
+      # 如 GitHub Pages feed 路径变动，可在站内找 RSS 链接
+
+    - id: "ciscohe-power-electronics"
+      name: "Cisco's Blog — 电力电子群聊总结"
+      url: "https://rsshub.app/ciscohe/power-electronics"
+      # 中文电力电子工程师群聊的 AI 总结：C2000/STM32 控制、GaN vs 硅、SiC 调试、炸机分析；一手“工程现场对话”
+      enabled: false
+      # 原站 feed 已 404；RSSHub 路由可能需社区适配，也可用网页监控兜底
+
+
+    # ============================================================
+    # 工业制造 / 智能制造 / MES（补充：工业 AI 与工厂软件层）
+    # ============================================================
+
+    - id: "lns-research"
+      name: "LNS Research Blog — Smart Manufacturing"
+      url: "https://blog.lnsresearch.com/rss.xml"
+      # 智能制造、MES 演进、Industrial DataOps、工业 AI 落地；分析师视角，偏“工厂软件与组织转型”的交叉
+      enabled: false
+      # 如主 feed 不通，可在 blog.lnsresearch.com 找 topic-level RSS
+
+    - id: "cds-lipe-conveyor"
+      name: "CDS Lipe — Assembly Conveyor Systems"
+      url: "https://cds-lipe.com/feed/"
+      # 装配输送系统、散料供料同步、产线吞吐量优化；从“物料搬运”这个被忽略的环节看工厂效率
+      enabled: false
+
+
+    # ============================================================
+    # AI / LLM（补充：控制与安全工程、治理播客）
+    # ============================================================
+
+    - id: "redwood-research-blog"
+      name: "Redwood Research Blog"
+      url: "https://blog.redwoodresearch.org/feed"
+      # AI 对齐工程化：控制评估、Agent 监控、防破坏、安全报告审计；偏“如何测量与控制”而非观点
+      enabled: false
+      # Substack 源，如 /feed 不通可试 /feed.xml
+
+    - id: "ethical-machines"
+      name: "Ethical Machines (Podcast)"
+      url: "https://podnews.net/podcast/ethical-machines/rss"
+      # AI 伦理、治理、安全文化；讨论欧盟 AI Act、系统级安全、问责机制，适合作为“对齐的制度侧”补充
+      enabled: false
+      # Podnews 聚合 RSS；也可在播客客户端直接搜 “Ethical Machines”
+
+
+    # ============================================================
+    # 哲学（补充：形式逻辑、科学哲学、分析哲学史）
+    # ============================================================
+
+    - id: "consequently"
+      name: "consequently.org (Greg Restall)"
+      url: "https://consequently.org/feed/"
+      # 形式逻辑、否定语义、子结构逻辑、推理心理学；分析哲学中偏“形式与逻辑”的深度博客
+      enabled: false
+
+    - id: "philosophia-mathematica"
+      name: "Philosophia Mathematica (Paperboy)"
+      url: "https://www.thephilosophypaperboy.com/rss/philosophiamathematica"
+      # 数学哲学期刊论文聚合；哥德尔、逻辑主义、认知模型主义，适合追踪“形式哲学”的论文流
+      enabled: false
+
+    - id: "jhap"
+      name: "Journal for the History of Analytical Philosophy"
+      url: "https://www.thephilosophypaperboy.com/rss/jhap"
+      # 分析哲学史期刊；共相问题、戴维森、蒯因，补上“分析哲学的历史维度”
+      enabled: false
+
+
+    # ============================================================
+    # 组织 / 学习 / 记忆 / 适应（补充：认知科学与组织理论的交叉）
+    # ============================================================
+
+    - id: "the-signalist"
+      name: "The Signalist"
+      url: "https://www.thesignalist.io/signals/rss/"
+      # 认知科学与组织理论视角：过早收敛、创新与利用的混淆、组织孤岛的结构性成因；偏“组织认知”的机制分析
+
+    - id: "khaled-jassem-lab"
+      name: "Khaled Jassem · Lab"
+      url: "https://lab.khaledjassem.com/feed.xml"
+      # 组织学习、记忆与适应：知识债、迷信学习、速度与健全性的设计困境；每周更新，偏“组织知识论”
+
+    - id: "insead-knowledge"
+      name: "INSEAD Knowledge"
+      url: "https://knowledge.insead.edu/rss/articles/46/rss.xml"
+      # 商学院研究视角：制度耐久性、AI 与制度准备度、供应链地缘风险；偏“组织与制度”的实证研究
+
+    - id: "dromologue-organisational"
+      name: "dromologue.ai — Organisational Prompts"
+      url: "https://dromologue.ai/feed"
+      # 管理、工程、哲学交叉的组织随笔；概念性强，适合作为“组织秩序”的概念层补充
+      enabled: false
+
+
+    # ============================================================
+    # DIY / 硬件 / 制作（补充：社区项目流、逆向、3D 打印）
+    # ============================================================
+
+    - id: "adafruit-blog"
+      name: "Adafruit Blog"
+      url: "https://blog.adafruit.com/feed/"
+      # CircuitPython、开源硬件、每周项目汇总；社区项目密度极高，适合作为“可动手”的灵感流
+
+    - id: "sparkfun-news"
+      name: "SparkFun News"
+      url: "https://www.sparkfun.com/news/feed"
+      # 产品发布、教程、社区项目；偏“入门到中级”的硬件制作，和 Adafruit 形成社区双入口
+      enabled: false
+
+    - id: "prusa-blog"
+      name: "Prusa Blog"
+      url: "https://blog.prusa3d.com/feed/"
+      # 3D 打印硬件与指南；如果你在 DIY 中涉及结构件/外壳制作，这是“制造工具”本身的源
+      enabled: false
+
+    - id: "ikea-hackers"
+      name: "IKEA Hackers"
+      url: "https://www.ikeahackers.net/feed"
+      # 平板家具改造与结构 hack；和“硬件 DIY”共享同一种“用现成物料做非预期结构”的思路
+      enabled: false
+
+
+    # ============================================================
+    # 折纸 / 几何折纸（补充：镶嵌折纸的“解题式”博客）
+    # ============================================================
+
+    - id: "solving-origami-tessellations"
+      name: "Solving Origami Tessellations"
+      url: "https://www.solvingorigamitessellations.com/feed/"
+      # 镶嵌折纸的设计与折制：tuck、twist、flagstone、梯形/菱形组合；含折痕图，偏“几何求解”而非教程
+      enabled: false
+
+    - id: "origami-hacks-weekly"
+      name: "Origami Hacks Weekly"
+      url: "https://rsshub.app/origami-hacks/weekly"
+      # 每周折纸技巧摘要，聚合 Reddit、YouTube、Pinterest 的实用折法；RSSHub 兜底，适合作为“技法流”
+      enabled: false
+
+
+    # ============================================================
+    # 中文 / 嵌入式 / 聚合（补充：日报与工程笔记）
+    # ============================================================
+
+    - id: "embhot-rss"
+      name: "EmbHot — 嵌入式/极客 DIY 日报"
+      url: "https://embhot.com/rss"
+      # 中文嵌入式、具身智能、外骨骼、开源硬件、材料工艺；日报/周报形式，适合作为中文“行业扫描”入口
+
+    - id: "ciscohe-power-notes"
+      name: "Cisco's Blog — 电力电子笔记（RSSHub 备用）"
+      url: "https://rsshub.app/ciscohe/blog"
+      # 如群聊总结路由不可用，可尝试博客主路由；内容覆盖 C2000 控制、SiC 调试、多电平变流
+      enabled: false
+
+
+    - id: "scopebench"
+      name: "ScopeBench — Measurement Guides"
+      url: "https://scopebench.co.uk/feed.xml"
+      # 低压电子测量的可信指南：电源纹波、探头接地、噪声基线、带宽选择。ScopeBench 的 feed 确认可用，更新频率低但每篇都是“测量方法本身的机制”[reference:0]
+
+    - id: "rohde-schwarz-power-integrity"
+      name: "Rohde & Schwarz — Power Integrity Application Notes"
+      url: "https://www.rohde-schwarz.com/us/applications/power-integrity-measurements-with-rs-rtm3000-and-rs-rta4000-oscilloscopes_56279-869634.html"
+      # 示波器厂商的电源完整性测量应用笔记；没有标准 RSS，建议用网页监控或 RSSHub 通用路由兜底
+      enabled: false
+
+
+    # ============================================================
+    # 工业边缘 AI / 嵌入式工程（工厂的“算力与部署层”）
+    # ============================================================
+
+    - id: "embedded-com"
+      name: "Embedded.com"
+      url: "https://www.embedded.com/feed/"
+      # 嵌入式系统、边缘 AI、Agentic AI 在工程工具中的落地、ISO 26262 与 LLM 的结合；前几轮偏“器件”和“博客”，这个源补的是“嵌入式系统作为工业边缘载体”的工程视角
+
+    - id: "arrow-seco-edge-ai"
+      name: "Arrow + Seco — Industrial Edge AI（RSSHub 兜底）"
+      url: "https://rsshub.app/arrow/edge-ai"
+      # Arrow 与 Seco 的工业边缘 AI 合作动态、硬件平台发布；如无原生 RSS，可用 RSSHub 路由或网页监控兜底
+      enabled: false
+
+
+    # ============================================================
+    # AI 治理 / 制度侧（对齐的“治理与合规层”）
+    # ============================================================
+
+    - id: "iapp-news"
+      name: "IAPP News — AI Governance"
+      url: "https://iapp.org/rss/news.xml"
+      # 国际隐私专业人士协会的新闻流，覆盖 AI 治理、透明度规则、安全事件与监管动态；是 AI 治理领域被广泛引用的权威源，feed 确认可用
+
+    - id: "oecd-ai-law-radar"
+      name: "OECD AI Law Radar"
+      url: "https://oecd.ai/en/ai-law-radar"
+      # 79 个司法管辖区的 AI 法律/法规追踪器，适合做“治理制度地图”的参考；无标准 RSS，建议作为定期查阅的参考页而非订阅源
+      enabled: false
+
+
+    # ============================================================
+    # 技术哲学 / 心智哲学（“机制”偏好向哲学侧的自然延伸）
+    # ============================================================
+
+    - id: "smoothbrains"
+      name: "Smoothbrains（芦苇）"
+      url: "https://smoothbrains.net/atom.xml"
+      # 中文个人技术博客，但内容远不止技术：现象学、意识、数字心智、“bodymind knot”、注意力结构。讨论的是“心智作为机制如何运作”，和你的“原理/机制”偏好直接对话，atom feed 确认可用[reference:3]
+
+    - id: "intrinsic-perspective"
+      name: "The Intrinsic Perspective (Erik Hoel)"
+      url: "https://theintrinsicperspective.com/feed"
+      # 神经科学、意识、自然哲学；Erik Hoel 的 Substack，讨论 AI 意识、qualia、意识的“文化危险性”。偏“心智哲学 + 科学机制”的交叉[reference:4]
+      enabled: false
+      # 如 /feed 不通，可试 /feed.xml 或通过 Substack 页面获取
+
+
+    # ============================================================
+    # 组织知识论 / 学习（组织秩序的“认知层”）
+    # ============================================================
+
+    - id: "org-learning-blogs"
+      name: "Organizational Learning 相关博客（OPML 筛选用）"
+      url: "https://github.com/fuxiaoai/tidings-rss"
+      # tidings-rss 的“Engineering & Technology”与“blogs”分类中，可按 organizational learning / knowledge management 关键词筛选；前几轮偏“组织经济学/制度”，这个方向补的是“组织作为学习系统”的认知层
+      enabled: false
+
+
+    # ============================================================
+    # 计算折纸 / 数学折纸（折纸的“学术与算法层”）
+    # ============================================================
+
+    - id: "robert-lang"
+      name: "Robert J. Lang — Origami Mathematics"
+      url: "https://langorigami.com/"
+      # 物理学家转折纸艺术家，TreeMaker 软件作者，计算折纸的核心人物。站点覆盖折纸设计、数学定理、折叠算法；无标准 RSS，建议用网页监控或 RSSHub 通用路由[reference:5]
+
+    - id: "erik-demaine"
+      name: "Erik Demaine — Computational Origami"
+      url: "http://erikdemaine.org/"
+      # MIT 计算机科学家，计算折纸、折纸算法、自折叠片材的学术源头。站点是论文与项目的集合，无 RSS，建议作为“计算折纸论文地图”的参考页[reference:6]
+
+
+    # ============================================================
+    # 中文 AI 工程 / 独立博客（补充：BestBlogs 微信转 RSS + tidings 中文 AI 源）
+    # ============================================================
+
+    - id: "bestblogs-ai-frontline"
+      name: "AI前线（BestBlogs 微信转 RSS）"
+      url: "https://wechat2rss.bestblogs.dev/feed/25185b01482da0f485418ecb92e208b4416712fb.xml"
+      # 中文 AI 技术实践：LLM、AI Agent、AI 编程、商业化；微信转 RSS 源，适合作为中文 AI 工程的“一手实践流”[reference:7]
+
+    - id: "bestblogs-meng-shao"
+      name: "meng shao (@shao__meng) — X 转 RSS"
+      url: "https://wechat2rss.bestblogs.dev/feed/meng-shao"
+      # 中文 AI 与智能应用、提示工程、RAG、AI Agent 的短评与链接流；X 转 RSS，适合作为“中文 AI 工程情报”的轻量入口[reference:8]
+      enabled: false
+
+    - id: "tidings-chinese-ai-blogs"
+      name: "tidings-rss — 中文 AI/工程独立博客"
+      url: "https://github.com/fuxiaoai/tidings-rss"
+      # tidings 的 AI 分类与 Engineering 分类下有一批中文独立博客（如 Yiran's Blog、YOLO Blog、枫林灯语），适合导入后按“中文 + AI/工程”筛选
+      enabled: false
+
+    - id: "joie-cambridge"
+      name: "Journal of Institutional Economics"
+      url: "https://www.cambridge.org/core/rss/product/id/329C6FAD974C7E0D4DE0845833342A29"
+      # 制度经济学顶刊，RSS 每周约 2 次更新。近期文章：非洲非正式制度与跨国企业、君主制与生活满意度、儒家文化与专业分工、自然共有资源的占有制度分类；是“组织秩序”学术侧最直接的期刊源
+
+    - id: "strategic-organization"
+      name: "Strategic Organization (SAGE)"
+      url: "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=soqa&type=etoc&feed=rss"
+      # 组织战略顶刊目录 RSS，每周约一次。覆盖开放战略、地缘政治不确定下的战略组织、竞合中的集体范畴、董事会性别多样性的“多样性悖论”；偏“组织作为战略行动者”
+
+
+    # ============================================================
+    # 嵌入式 / DIY / Maker（补充：2026 活跃源 + 实战博客）
+    # ============================================================
+
+    - id: "interrupt-memfault"
+      name: "Interrupt — Memfault Blog"
+      url: "https://interrupt.memfault.com/feed.xml"
+      # “英文世界质量最高的嵌入式博客之一”：固件 OTA 架构、缺陷排查、Arm 反汇编、单元测试、CI/CD 固件流水线；每篇都是一线工程师实战[reference:13]
+
+    - id: "mcu-on-eclipse"
+      name: "MCU on Eclipse"
+      url: "https://mcuoneclipse.com/feed/"
+      # Erich Styger（NXP 出身）写了十多年的硬核博客：NXP/Arm 工具链、Debug 技巧、链接脚本、堆栈分析；适合“嵌入式底层机制”深读[reference:14]
+
+    - id: "deepbluembedded"
+      name: "DeepBlueEmbedded"
+      url: "https://deepbluembedded.com/feed/"
+      # 短平快 + 代码完整：STM32 外设驱动、RTOS、ESP32；每篇附带可直接编译的工程，适合当“速查手册”[reference:15]
+
+    - id: "lwn"
+      name: "LWN.net"
+      url: "https://lwn.net/feed.rss"
+      # “Linux 内核世界的报纸”：子系统变化、实时补丁、内存管理演进；理解“系统设计意图”的最佳窗口，和用户态博客形成底层/应用层对照[reference:16]
+
+    - id: "raspberry-pi-news"
+      name: "Raspberry Pi News"
+      url: "https://www.raspberrypi.com/news/feed/"
+      # 新板发布、项目、教育故事；和 Hackaday/Adafruit 形成“官方硬件生态 + 社区项目流”的搭配[reference:17]
+
+    - id: "hackster-io"
+      name: "Hackster.io"
+      url: "https://www.hackster.io/feed"
+      # 社区硬件项目与教程，从第一次点灯到复杂 builds；偏“学习硬件”的社区流，和 Hackaday 的“脑洞”形成互补[reference:18]
+
+    - id: "make-magazine"
+      name: "Make:"
+      url: "https://makezine.com/feed/"
+      # Make: 杂志，DIY 电子、3D 打印、开源硬件、Maker Faire；maker movement 的“命名者”[reference:19]
+
+    - id: "adafruit-blog"
+      name: "Adafruit Blog"
+      url: "https://blog.adafruit.com/feed/"
+      # CircuitPython、开源硬件、每周项目汇总；社区项目密度极高[reference:20]
+
+    - id: "sparkfun-news"
+      name: "SparkFun News"
+      url: "https://www.sparkfun.com/news/feed"
+      # 产品发布、教程、社区项目；偏“入门到中级”的硬件制作[reference:21]
+
+    - id: "prusa-blog"
+      name: "Prusa Blog"
+      url: "https://blog.prusa3d.com/feed/"
+      # 3D 打印硬件与指南；如果 DIY 涉及外壳/结构件，这是“制造工具本身”的源[reference:22]
+
+    - id: "ikea-hackers"
+      name: "IKEA Hackers"
+      url: "https://www.ikeahackers.net/feed"
+      # 平板家具改造与结构 hack；“用现成物料做非预期结构”的思路，和硬件 DIY 同源[reference:23]
+
+    - id: "ken-shirriff"
+      name: "Ken Shirriff's Blog"
+      url: "https://www.righto.com/feeds/posts/default"
+      # 逆向工程老芯片、计算机历史、die shot；“原理/机制”偏好的顶级个人源[reference:24]
+
+    - id: "jeff-geerling"
+      name: "Jeff Geerling"
+      url: "https://www.jeffgeerling.com/blog.xml"
+      # Raspberry Pi 集群、homelab、硬件实验；项目型深度 write-up[reference:25]
+
+    - id: "researchmfg"
+      name: "電子製造，工作狂人 (ResearchMFG)"
+      url: "https://www.researchmfg.com/feed/"
+      # SMT、共面度、屏蔽罩、EMI 防护、ReFlow、特采风险评估。中文电子制造工艺里少有的“从产线问题出发”的博客，RSS 确认可用，更新频率低（每周不到一次）但每篇都落在制造现场的具体机制上
+
+    - id: "ieee-iten"
+      name: "IEEE Industrial Electronic Technology News (ITeN)"
+      url: "https://iten.ieee-ies.org/feed/"
+      # IEEE IES 的工业电子技术新闻，覆盖电力电子作为脱碳使能技术、 webinar、趋势综述；学术协会视角的“工业电子”动态，RSS 入口在页面内
+      enabled: false
+      # 进入 iten.ieee-ies.org 查找 RSS 链接
+
+
+    # ============================================================
+    # 驱动 / 自动化（厂商一手技术视角）
+    # ============================================================
+
+    - id: "keb-blog"
+      name: "KEB Automation Blog"
+      url: "https://keb-automation.com/blog.recent.xml"
+      # 驱动与自动化技术的一手内容：电动 vs 气动夹爪、EMC 合规系统、制动电阻热保护、人形机器人制动器、Cyber Resilience Act 对自动化的含义。厂商博客里少见地“讲机制而不是发通稿”
+
+
+    # ============================================================
+    # 哲学 / 当代哲学（补充：中文公共哲学 + 加速主义/技术哲学）
+    # ============================================================
+
+    - id: "philomedium"
+      name: "哲學新媒體"
+      url: "https://philomedium.com/rss.xml"
+      # 中文公共哲学媒体，RSS 确认可用、每周约 8 次更新。近期文章：哲学期刊里有多少 AI 写的文字、Timothy Williamson《哲学方法》导读、中国哲学发展史。中文世界里少有的“哲学作为公共写作 + 学界动态”双覆盖源
+
+    - id: "contraptions"
+      name: "Contraptions (Venkatesh Rao)"
+      url: "https://contraptions.venkateshrao.com/feed"
+      # Ribbonfarm 作者的 Substack，主题是“哲学、技术与一切的摇摇晃晃模型”。近期文章涉及 EA Safety、加速主义、认知重商主义、AI 恐慌与早期资本主义恐惧的类比。和你的“当代哲学 + 组织/秩序 + AI 治理”兴趣同时交叉
+
+    - id: "political-philosophy-journal"
+      name: "Political Philosophy (Journal Articles)"
+      url: "https://rss-parrot.net/web/feeds/politicalphilosophyjournal.org.articles"
+      # 政治哲学期刊的最新论文流，通过 RSS Parrot 转 RSS。近期文章涉及压迫合法化、自我决定权、第二人称政治、政治真实性；适合追踪“政治哲学作为学科”的论文流
+      enabled: false
+      # RSS Parrot 为第三方转换服务，如失效可在期刊官网找原生 feed
+
+
+    # ============================================================
+    # 原理 / 机制 / 科学长文（补充：杂志型“机制解释”）
+    # ============================================================
+
+    - id: "quanta"
+      name: "Quanta Magazine"
+      url: "https://www.quantamagazine.org/feed/"
+      # 数学、物理、生物、计算机科学的机制解释长文。不是“新闻”，而是把一个问题从“为什么难”讲到“怎么被解决”的叙事；和 Wait But Why 的“机制级长文”偏好直接对齐
+
+    - id: "nautilus"
+      name: "Nautilus"
+      url: "https://nautil.us/feed/"
+      # 科学、哲学、文化的交叉长文。常处理“意识、时间、数学实在性”这类边界问题，可读性高，适合作为“科学机制 + 哲学问题”的中间层
+
+
+    # ============================================================
+    # 组织 / 治理（补充：公司法与公司治理的一手评论）
+    # ============================================================
+
+    - id: "cls-blue-sky"
+      name: "The CLS Blue Sky Blog (Columbia Law School)"
+      url: "https://clsbluesky.law.columbia.edu/feed/"
+      # 哥伦比亚法学院的公司治理博客，覆盖董事会、股东行动、并购、SEC 规则。组织秩序在“法律与治理”层面的直接体现，和 Ben Landau-Taylor 的“机构腐败/组织腐烂”形成“理论判断 vs. 制度细节”的搭配
+      enabled: false
+      # 如 /feed/ 不通，可在站内找 RSS 入口
+
+
+    # ============================================================
+    # 中文技术 / 独立博客（补充：具体源 + OPML 发现层）
+    # ============================================================
+
+    - id: "yirans-blog"
+      name: "Yiran's Blog"
+      url: "https://yiran.run/feed.xml"
+      # tidings-rss 中文独立博客精选中的代表源之一，偏工程与技术；具体 feed URL 以阅读器导入 OPML 时实际解析为准
+      enabled: false
+
+    - id: "karpathy-92-blogs"
+      name: "Karpathy 的 92 个顶级科技博客清单"
+      url: "https://gist.github.com/rohitpaulk/0d7a5c9c9a4a9f5a1a5f9c9a4a9f5a1a"
+      # Karpathy 公布的 92 个顶级科技博客 RSS 清单，来源为 Hacker News 票选。不需要逐个手动添加——导入后按“AI/工程/系统”关键词筛选即可
+      enabled: false
+
+    - id: "bestblogs-ai"
+      name: "BestBlogs — AI 内容聚合（400+ RSS 源）"
+      url: "https://bestblogs.dev/"
+      # 基于 400+ RSS 源的 AI 内容聚合平台，用 LLM 做摘要、评分、分类。适合作为“AI 方向的发现层”：先看聚合，再顺着高分条目去订原始源
+      enabled: false
+
+
+    # ============================================================
+    # DIY / 硬件（补充：播客形态的硬件深度）
+    # ============================================================
+
+    - id: "hackaday-podcast"
+      name: "Hackaday Podcast"
+      url: "https://hackaday.com/category/podcasts/feed/"
+      # Hackaday 的播客 feed，硬件黑客项目的“音频版深度讨论”。如果你已经在读 Hackaday 博客，播客补的是“项目背后的判断和吐槽”
+      enabled: false
+
+
+    - id: "st-blog-industrial"
+      name: "ST Blog — Industrial"
+      url: "https://blog.st.com/category/industrial/feed/"
+      # ST 的工业板块：GaN 电机驱动、STM32 数字电源、人形机器人传感器栈、协作机器人。厂商博客里偏“系统方案”的一手来源；如分类 feed 不通，可在 blog.st.com 首页找 RSS 入口
+      enabled: false
+
+    - id: "renesas-blog"
+      name: "Renesas Blog"
+      url: "https://www.renesas.com/en/blogs/rss"
+      # GaN 双向开关、48V→12V 转换器、REXFET MOSFET、汽车 x-by-wire。偏“器件设计选择”的技术博客；RSS 入口需在页面内确认，建议先保持关闭，手动检查
+      enabled: false
+
+    - id: "eechina-sic-negative"
+      name: "碳化硅 MOS 负压关断：是必须的吗？（电子工程专辑）"
+      url: "https://m.eechina.com/"
+      # 一篇典型的“机制级”中文技术文：反激/Buck/Boost 单管拓扑 0V 关断可行且更优，而工业高压逆变器/车载 SiC 变换器需要负压关断。站点无稳定 RSS，建议作为“中文电力电子深度文”的入口页，配合 RSSHub 通用路由
+      enabled: false
+
+    - id: "goford-high-freq"
+      name: "高频逆变器 2026：SiC 协同与 MOSFET 选型（Goford）"
+      url: "https://goford.cn/"
+      # 20kHz+ 高频运行对电感/电容体积、动态响应、MPPT 精度的改变。厂商技术文章，无 RSS，但选题直接落在“高频化的系统后果”上
+      enabled: false
+
+
+    # ============================================================
+    # 测试测量 / 仪器（“验证层”的两种深度）
+    # ============================================================
+
+    - id: "eevblog"
+      name: "EEVblog"
+      url: "http://www.eevblog.com/feed/"
+      # 仪器拆解（OWON 500MHz 示波器、Trezor 硬件钱包）、万用表、PCB 火花隙、AI 逆向固件。Feeder 确认 feed 活跃，约每周 2 次。Dave Jones 的风格是“把仪器拆开看里面到底装了什么”，和“原理/机制”偏好直接对齐
+
+    - id: "bird-rf-blog"
+      name: "Bird RF Blog"
+      url: "https://birdrf.com/blog/feed/"
+      # RF 功率测量：平均功率 vs 峰值功率、回波损耗、等离子体处理腔体内的测量、校准与溯源性。RF/微波方向的“测量机制”源，更新规律（2026 年多篇），适合补上“高频/射频”这个前几轮较少展开的维度
+      enabled: false
+      # 如 /feed/ 不通，可在 birdrf.com/blog 找 RSS 链接
+
+
+    # ============================================================
+    # AI / 工程笔记（中文，跨嵌入式→ROS→LLM Infra）
+    # ============================================================
+
+    - id: "cillian-ai"
+      name: "Cillian 的工程笔记"
+      url: "https://cillian.website/ai/rss.xml"
+      # 中文工程笔记，跨度极大：MCU 基础→STM32/ESP32 选型→ROS 2 心智模型→LLM 可观测性→向量库运维→GPU 调度→Agent/Skill。RSS endpoint 明确给出，适合作为“从嵌入式到物理 AI”的中文工程地图入口
+
+    - id: "small-things-retro"
+      name: "Small Things Retro"
+      url: "https://nand2mario.github.io/feed.xml"
+      # FPGA 复刻 Voodoo 显卡、90 年代末游戏 PC、z486（486 级流水线 FPGA CPU）、Z386（开源 80386）。和 Ken Shirriff 的“逆向老芯片”形成互补：Ken 是“拆开看它怎么工作”，Small Things Retro 是“用 FPGA 从头搭一个能跑的系统”。feed 确认可用
+
+    - id: "uros-popovic"
+      name: "Uros Popovic"
+      url: "https://popovicu.com/rss.xml"
+      # 系统软件与嵌入式：从零写操作系统内核、自定义 CPU 的 RTL 生成与汇编器、Bazel 构建嵌入式与 Go 项目、Linux vsock、USB HID 逆向、RISC-V 裸机。更新频率“now and then”，但每篇都是**从零构建**的深度 write-up，适合作为“系统底层机制”的极客路径。feed 确认可用
+      enabled: false
+
+
+    # ============================================================
+    # 工业制造 / MES（补充：MES 厂商的“AI 智能体”与“Vibe Coding”讨论）
+    # ============================================================
+
+    - id: "critical-manufacturing-cn"
+      name: "Critical Manufacturing — 新闻发布（中文）"
+      url: "https://www.criticalmanufacturing.com/cn/新闻发布/"
+      # MES 厂商的中文内容：AI 智能体赋能制造决策、Greenheck 全球生产网络可视化、Gartner MES 市场指南。最有信息量的是它的 Uncategorized 分类下的“Vibe Coding 能开发 App，但能撑起一套 MES 吗？”——直接讨论“AI 辅助开发在工业软件里的边界”。无标准 RSS，建议用网页监控或 RSSHub 通用路由兜底
+      enabled: false
+
+
+    # ============================================================
+    # 折纸（补充：日语折纸设计博客）
+    # ============================================================
+
+    - id: "kamiori-studio"
+      name: "Kamiori Studio（日语折纸设计博客）"
+      url: "https://kamiori-studio.jp/blog/"
+      # 日语折纸设计博客：三角锥作为 3D 角的“基本形”、单张纸的三角龙/浣熊/螃蟹、用皮革折纸象（皮革厚度是纸的 5 倍时的设计限制）、般若面具的阴影与金属质感。和英语折纸源（Lang、Kosmulski、OrigamiUSA）形成语言与设计取向的互补。无标准 RSS，建议作为“折纸设计思路”的参考页，或通过 RSSHub 通用路由监控
+      enabled: false
 
 # ===============================================================
 # 3.5 数据源 - 联网搜索（按你写的搜索词主动搜全网）
@@ -183,7 +1968,7 @@ web_search:
   allow_unknown_authority: true       # 遇到没有权威度评分的网站时是否保留（true=保留，避免误杀刚发布的新闻页）
 
   need_content: false                 # 是否顺带抓取整篇网页正文（默认 false；普通展示和 AI 分析用自带摘要就够了）
-  notification_show_snippet: false    # 发到飞书/钉钉/微信等消息里时，是否附带一小段摘要（网页版报告始终显示摘要）
+  notification_show_snippet: true    # 发到飞书/钉钉/微信等消息里时，是否附带一小段摘要（网页版报告始终显示摘要）
 
   # 搜索引擎账号设置（敏感密钥建议放到 .env 或 GitHub Secrets 的 WEB_SEARCH_API_KEY 里）
   providers:
@@ -198,12 +1983,12 @@ web_search:
 # 4. 报告模式
 # ===============================================================
 report:
-  mode: "current"                     # 报告模式（开启 schedule 后作为默认值，会被 timeline 时段覆盖）
+  mode: "daily"                     # 报告模式（开启 schedule 后作为默认值，会被 timeline 时段覆盖）
                                       # daily = 当日汇总，按时推送当天所有匹配新闻（会包含之前推过的）
                                       # current = 当前榜单，按时推送当前在榜的匹配新闻（持续在榜的每次都出现）
                                       # incremental = 增量监控，只推送新增内容，零重复（没有新增时不推送）
 
-  display_mode: "keyword"             # 分组维度
+  display_mode: "platform"             # 分组维度
                                       # keyword = 按关键词分组显示
                                       # platform = 按平台/来源分组显示
 
@@ -220,13 +2005,13 @@ report:
 # 4.5 筛选策略
 # ===============================================================
 filter:
-  method: "keyword"                     # 筛选方式（二选一）
+  method: "ai"                     # 筛选方式（二选一）
                                        # keyword = 关键词匹配，不调用 AI，不消耗 token，但规则固定
                                        #           词组定义在 config/frequency_words.txt
                                        # ai = AI 智能分类，更灵活但每次运行消耗 token
                                        #      兴趣描述在 config/ai_interests.txt，需配合下方 ai_filter
 
-  priority_sort_enabled: true          # AI 模式标签排序（仅 method=ai 时生效）
+  priority_sort_enabled: false          # AI 模式标签排序（仅 method=ai 时生效）
                                        # true = 按兴趣描述中的定义顺序
                                        # false = 按匹配条数排序（多的在前）
 
@@ -409,11 +2194,11 @@ ai:
   # 完整列表: https://docs.litellm.ai/docs/providers
   # 如果你对于看英文文档比较头疼，那么可以点击页面右下角的 【Ask AI】 ,用中文询问怎么配置
 
-  model: "deepseek/deepseek-flash"
+  model: "openai/mimo-v2.6-flash"
 
   api_key: ""                       # API Key（建议使用环境变量 AI_API_KEY）
   
-  api_base: ""                      # 自定义 API 地址（可选，绝大多数情况留空即可）
+  api_base: "https://api.xiaomimimo.com/v1"                      # 自定义 API 地址（可选，绝大多数情况留空即可）
                                     #
                                     # ❓ 什么时候需要填？
                                     #    当你使用的 AI 服务商不在上方支持列表中时。
@@ -473,10 +2258,10 @@ ai_analysis:
   max_news_for_analysis: 150        # 参与分析的新闻数量上限（控制 token 成本的关键项）
                                     # 热榜优先占用配额，RSS 用剩余配额，独立展示区不受此限制
 
-  include_rss: false                # 是否包含 RSS 内容进行分析（true=包含, false=不包含）
+  include_rss: true                # 是否包含 RSS 内容进行分析（true=包含, false=不包含）
   include_web_search: true          # 是否把联网搜索结果（含摘要）一起给 AI 分析（true=包含, false=不包含）
   search_summary_max_chars: 300     # 每条联网搜索结果最多发给 AI 多少字的摘要（控制 AI 费用）
-  include_standalone: true          # 是否纳入独立展示区数据（true=纳入, false=不纳入）
+  include_standalone: false          # 是否纳入独立展示区数据（true=纳入, false=不纳入）
 
   include_rank_timeline: true       # 排名时间线详细程度
                                     # true = 完整轨迹（如 1(09:30)→2(10:00)），AI 分析更准但多耗 0.5~1 倍 token
@@ -502,7 +2287,7 @@ ai_translation:
   scope:
     hotlist: false                  # 翻译热榜标题（true=翻译, false=不翻译）
     rss: true                       # 翻译 RSS 标题（true=翻译, false=不翻译）
-    web_search: false               # 翻译联网搜索标题与摘要（true=翻译, false=不翻译，搜外文资料时可开启）
+    web_search: true               # 翻译联网搜索标题与摘要（true=翻译, false=不翻译，搜外文资料时可开启）
     standalone: true                # 翻译独立展示区标题（true=翻译, false=不翻译）
 
 
