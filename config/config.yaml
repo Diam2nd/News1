@@ -260,7 +260,7 @@ rss:
 
     - id: "paul-graham"
       name: "Paul Graham Essays"
-      url: "https://rsshub.app/paulgraham/articles"
+      url: "https://rsshub.rssforever.com/paulgraham/articles"
       # 技术、创业、思考方式；官方 RSS 较旧，RSSHub 更稳
 
     - id: "3blue1brown"
@@ -338,7 +338,7 @@ rss:
 
     - id: "initium"
       name: "端传媒（RSSHub）"
-      url: "https://rsshub.app/theinitium/channel/latest/zh-hans"
+      url: "https://rsshub.rssforever.com/theinitium/channel/latest/zh-hans"
       # 中文深度报道、评论；RSSHub 路由
 
     - id: "zhihu-daily"
@@ -348,7 +348,7 @@ rss:
 
     - id: "donger-bilibili"
       name: "东儿科技（B站，RSSHub）"
-      url: "https://rsshub.app/bilibili/user/video/UID"
+      url: "https://rsshub.rssforever.com/bilibili/user/video/406257852"
       # 把 UID 换成东儿科技 B 站 UID；小公司动态/视频更新走 RSSHub[reference:32]
 
 
@@ -397,7 +397,7 @@ rss:
     #   max_age_days: 0               # 示例：禁用过滤，推送所有文章
     - id: "ee-power"
       name: "EE Power"
-      url: "https://eepower.com/rss"
+      url: "https://eepower.com/rss.xml"
       # 电力电子技术文章、新闻、市场洞察；官方 RSS 明确可用
 
     - id: "powerelectronics-com"
@@ -531,7 +531,7 @@ rss:
 
     - id: "all-things-paper"
       name: "All Things Paper"
-      url: "https://www.allthingspaper.net/feed"
+      url: "https://www.allthingspaper.net/feeds/posts/default?alt=rss"
       # 纸艺、衍纸、折纸、纸雕；折纸兴趣的“宽口径”补充，并非纯折纸但纸艺覆盖完整
 
     - id: "origamiusa-the-fold"
@@ -672,7 +672,7 @@ rss:
 
     - id: "cynefin-blog"
       name: "Cynefin Co Blog — Organisational Development"
-      url: "https://thecynefin.co/category/organisational-development/feed/"
+      url: "	https://thecynefin.co/feed/"
       # 复杂性科学、组织变革、领导力；Dave Snowden 的 Cynefin 框架官方博客
 
     - id: "dromologue"
@@ -1018,7 +1018,7 @@ rss:
 
     - id: "meaningness"
       name: "Meaningness"
-      url: "https://meaningness.com/feed"
+      url: "https://meaningness.com/rss.xml"
       # 意义、自我、社会、伦理、价值；系统性地拆解“理性确定性的崩塌”与“虚无主义之后如何行动”
 
     - id: "philomedium"
@@ -1306,7 +1306,7 @@ rss:
 
     - id: "lwn"
       name: "LWN.net"
-      url: "https://lwn.net/feed.rss"
+      url: "https://lwn.net/headlines/rss"
       # Linux 内核深度报道：子系统变化、实时补丁、内存管理演进；理解“系统设计意图”的最佳窗口[reference:24]
 
     - id: "hackaday"
@@ -1746,7 +1746,7 @@ rss:
 
     - id: "researchmfg"
       name: "電子製造，工作狂人 (ResearchMFG)"
-      url: "https://www.researchmfg.com/feed/"
+      url: "https://researchmfg.com/feed/"
       # SMT、共面度、屏蔽罩、EMI 防护、ReFlow、特采风险评估。中文电子制造工艺里少有的“从产线问题出发”的博客，RSS 确认可用，更新频率低（每周不到一次）但每篇都落在制造现场的具体机制上
 
     - id: "ieee-iten"
