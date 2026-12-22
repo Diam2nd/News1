@@ -469,6 +469,45 @@ display:
         self.assertTrue(resolved.once_search)
         self.assertEqual(resolved.search_file, "policy.txt")
 
+    def test_scheduler_manual_run_forces_push_outside_period(self):
+        timeline_data = {
+            "presets": {
+                "custom_test": {
+                    "default": {
+                        "push": False,
+                        "report_mode": "current",
+                        "once": {"push": True},
+                    },
+                    "periods": {
+                        "morning": {
+                            "start": "08:00",
+                            "end": "10:00",
+                            "push": True,
+                            "once": {"push": True},
+                        }
+                    },
+                    "day_plans": {"all": {"periods": ["morning"]}},
+                    "week_map": {i: "all" for i in range(1, 8)},
+                }
+            }
+        }
+        common = {
+            "schedule_config": {"enabled": True, "preset": "custom_test"},
+            "timeline_data": timeline_data,
+            "storage_backend": MagicMock(),
+            "get_time_func": lambda: datetime(2026, 11, 21, 22, 0),
+        }
+
+        scheduled = Scheduler(**common).resolve()
+        manual = Scheduler(**common, force_push=True).resolve()
+        daytime = dict(common, get_time_func=lambda: datetime(2026, 11, 21, 9, 0))
+        automatic_during_period = Scheduler(**daytime).resolve()
+
+        self.assertFalse(scheduled.push)
+        self.assertTrue(manual.push)
+        self.assertFalse(manual.once_push)
+        self.assertTrue(automatic_during_period.push)
+
 
 class ReportNotificationAndAIIntegrationTests(unittest.TestCase):
     """HTML 报告三块区域、多渠道推送、AI 分析集成测试"""

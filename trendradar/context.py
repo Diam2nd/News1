@@ -5,6 +5,7 @@
 提供配置上下文类，封装所有依赖配置的操作，消除全局状态和包装函数。
 """
 
+import os
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -512,6 +513,7 @@ class AppContext:
                 storage_backend=self.get_storage_manager(),
                 get_time_func=self.get_time,
                 fallback_report_mode=self.config.get("REPORT_MODE", "current"),
+                force_push=os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch",
             )
         return self._scheduler
 
