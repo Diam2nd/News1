@@ -55,6 +55,7 @@ class Scheduler:
         storage_backend: Any,
         get_time_func: Callable[[], datetime],
         fallback_report_mode: str = "current",
+        force_push: bool = False,
     ):
         """
         初始化调度器
@@ -65,12 +66,14 @@ class Scheduler:
             storage_backend: 存储后端（用于 once 去重记录）
             get_time_func: 获取当前时间的函数（应使用配置的时区）
             fallback_report_mode: 调度未启用时回退使用的 report_mode（来自 config.yaml 的 report.mode）
+            force_push: 是否忽略推送时段和去重限制
         """
         self.schedule_config = schedule_config
         self.storage = storage_backend
         self.get_time = get_time_func
         self.enabled = schedule_config.get("enabled", True)
         self.fallback_report_mode = fallback_report_mode
+        self.force_push = force_push
 
         # 加载并构建最终 timeline（仅启用调度时需要解析 preset 和校验）
         if self.enabled:
@@ -168,11 +171,15 @@ class Scheduler:
             day_plan=day_plan_key,
             collect=merged.get("collect", True),
             analyze=merged.get("analyze", False),
-            push=merged.get("push", False),
+            push=self.force_push or merged.get("push", False),
             report_mode=merged.get("report_mode", "current"),
             ai_mode=self._resolve_ai_mode(merged),
             once_analyze=merged.get("once", {}).get("analyze", False),
-            once_push=merged.get("once", {}).get("push", False),
+            once_push=(
+                False
+                if self.force_push
+                else merged.get("once", {}).get("push", False)
+            ),
             frequency_file=merged.get("frequency_file"),
             filter_method=merged.get("filter_method"),
             interests_file=merged.get("interests_file"),
@@ -194,6 +201,8 @@ class Scheduler:
         if resolved.push:
             actions.append(f"推送(模式:{resolved.report_mode})")
         print(f"[调度] 行为: {', '.join(actions) if actions else '无'}")
+        if self.force_push:
+            print("[调度] 手动触发: 忽略推送时段和去重限制")
         if resolved.frequency_file:
             print(f"[调度] 频率词文件: {resolved.frequency_file}")
         if resolved.search_file:

@@ -37,6 +37,7 @@ on:
     #
     - cron: "33 * * * *"
 
+  # Manual runs force a push; scheduled runs continue to follow timeline.yaml.
   workflow_dispatch:
 
 concurrency:
