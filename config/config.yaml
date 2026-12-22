@@ -571,7 +571,7 @@ rss:
 
     - id: "tdk-electronics-rss"
       name: "TDK Electronics — RSS Feeds"
-      url: "https://www.tdk-electronics.tdk.com/en/180600/rss"
+      url: "https://product.tdk.cn/rss.xml"
       # TDK/EPCOS 产品、应用、行业新闻；官方明确提供 RSS 入口，可按行业筛选
       enabled: false
       # 进入页面后选“All News”或按行业获取具体 feed URL
